@@ -50,6 +50,8 @@ Tests use Andrew Plotkin's `regtest.py` framework. Located in `tests/`.
 | `_Sources/basic_meta_verbs.inf` | `_Tests/basic_meta_verbs.test` | `тест`/`тест2` meta verbs. Quit/restart marked TODO (hard to test with regtest) |
 | `_Sources/ambiguity.inf` | `_Tests/ambiguity.test` | Pronoun resolution, disambiguation, NPC commands, gender variants |
 | `_Sources/declension.inf` | `_Tests/declension.test` | Plural accusative for animate (m/f/n) and non-animate (m/f/n) objects |
+| `_Sources/inflection.inf` | `_Tests/inflection.test` | RusMCE paradigms via `мета! форм` (~53 `*` blocks): each `SM_Req`/`SF_Req`/`SN_Req`/`PL_Req` nreq row (incl. adj. 64–66), `!` slots (`синий шар`, `недели`, `Онегин/!`), animate vs `anim_grammar` (`красзвер`, `оловсолд`), `prch` branches; regen: `tests/regenerate_inflection_test.py` |
+| `_Sources/take_errors.inf` | `_Tests/take_errors.test` | Take failure messages (LanguageLM ##Take n=4–13): lab room for n=4–12; separate sack room for n=13 (SACK_OBJECT) |
 
 ### Running tests
 
@@ -75,13 +77,14 @@ The case declension engine lives in `library/RusMCE.h`.
 - **Declension tables**: `SM_Req` (singular masculine), `SF_Req` (singular feminine), `SN_Req` (singular neuter), `PL_Req` (plural) — each maps (case, declension class) → ending
 - **Object category**: `objID()` determines gender/number from `male`/`female`/`neuter`/`pluralname`/`fem_grammar` attributes
 - **Name format**: Object short names use `/` delimiters to mark inflectable segments, e.g. `"оловянн/ый солдатик/"` — the parts between `/` pairs are replaced with case endings
+- **Masculine `-ий` collision**: SM noun class 3 (Евгений: `-ия`, `-ию`, …) and adjective class **66** (синий: `-его`, `-ему`, …) share the same nominative slot `ий`. `CCaseEnd` picks the first table match (class 3). Adjectives must mark the slot with `!` to skip to the next match (e.g. `син/ий! шар/`). Names like `Евген/ий Онегин/` must stay on class 3 — inferring “adjective because more text follows” is wrong.
 
 ### Two code paths for declension
 
 1. **`CCase(obj, csID, ucase)`** (~line 740) — used when **printing** object names in a given case. Called via print rules like `(cAcc)`, `(cGen)`, etc. defined in `Russian.h`.
 2. **`LanguageRefers(obj, wnum)`** (~line 700) — used by the **parser** to match player input against objects. Checks if a typed word matches an object in the current grammatical case.
 
-Both paths have an Acc→Gen redirect for animate masculine nouns.
+Both paths have an Acc→Gen redirect for animate masculine nouns (and plural animate): e.g. **Евгений** / **Василий** (SM class 3 on `-ий`) need `has animate` so accusative prints **Евгения**, not **Евгений**; inanimate `-ий` nouns (e.g. **литий**) keep accusative = nominative (`-ий`).
 
 ### Custom attributes for declension
 

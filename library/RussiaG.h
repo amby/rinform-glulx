@@ -545,16 +545,16 @@ Object "сказать" VerbDepot
 ! "[рас]спросить"
 Verb	'спрос'
                 * cAcc_creat 'о'/'об'/'обо'/'про' topic		-> Ask
-                * 'у' cAcc_creat 'о'/'об'/'обо'/'про' topic	-> Ask
-                * 'о'/'об'/'обо'/'про' topic 'у' cAcc_creat	-> Ask reverse;
+                * 'у' cGen_creat 'о'/'об'/'обо'/'про' topic	-> Ask
+                * 'о'/'об'/'обо'/'про' topic 'у' cGen_creat	-> Ask reverse;
 
 Object "спросить" VerbDepot
 	with name 'спрос';
 
 ! "[по/вы]просить"
 Verb	'прос'
-                * topic 'у' cAcc_creat		-> AskFor
-                * 'у' cAcc_creat topic		-> AskFor reverse
+                * topic 'у' cGen_creat		-> AskFor
+                * 'у' cGen_creat topic		-> AskFor reverse
                 * cAcc_creat topic		-> AskTo;
 
 Object "просить" VerbDepot

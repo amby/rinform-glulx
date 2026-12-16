@@ -1,0 +1,158 @@
+! take_errors.inf — отказы AttemptToTakeObject / LanguageLM ##Take (n=4–13).
+! SACK_OBJECT: Constant до Include Parser; рюкзак только в sack_room (отдельный * в .test).
+
+Constant Story "Отказы «взять»";
+Constant Headline "^Проверка сообщений Take в Russian.h.^";
+
+Constant SACK_OBJECT = backpack;
+
+Include "Parser";
+Include "VerbLib";
+
+Global cap_prepared;
+Global sack_prepared;
+
+[ CapPrepare;
+    if (cap_prepared) rfalse;
+    cap_prepared = 1;
+    player.capacity = 2;
+];
+
+[ SackPrepare;
+    if (sack_prepared) rfalse;
+    sack_prepared = 1;
+    player.capacity = 2;
+    if (backpack notin player) move backpack to player;
+];
+
+[ DummyAddPin; AddToScope(pin); ];
+
+[ PanelAddChip; AddToScope(chip); ];
+
+[ Initialise;
+    location = hub_room;
+    lookmode = 2;
+    player.capacity = 100;
+];
+
+Class Room has light;
+
+Room hub_room "Коридор"
+    with description "Коридор испытательного полигона.",
+    e_to lab_room,
+    w_to sack_room;
+
+Room sack_room "Кладовая"
+    with description "Комната только для проверки SACK_OBJECT (n=13).",
+    e_to hub_room,
+    before [; SackPrepare(); ];
+
+Room lab_room "Полигон"
+    with description "Комната с заготовками для отказов «взять».",
+    w_to hub_room,
+    before [; CapPrepare(); ];
+
+! n=10 scenery
+Object mural "пейзаж/" lab_room
+    with description "Картина на стене.",
+    name 'пейзаж' 'картин',
+    has scenery male;
+
+! n=11 static
+Object anchor "якор/ь" lab_room
+    with description "Якорь прибит к полу.",
+    name 'якор',
+    has static male;
+
+! n=9 closed container
+Object casket "шкатулк/а" lab_room
+    with description "Деревянная шкатулка.",
+    name 'шкатул',
+    has container openable ~open transparent female;
+
+Object pearl "жемчужин/а" casket
+    with description "Жемчужина.",
+    name 'жемчужин' 'жемчуг',
+    has female;
+
+! n=7 part of transparent assembly
+Object chassis "корпус/" lab_room
+    with description "Прозрачный корпус механизма.",
+    name 'корпус',
+    has transparent male;
+
+Object lever "ручк/а" chassis
+    with description "Ручка на корпусе.",
+    name 'ручк',
+    has female;
+
+! n=6 on animate without container
+Object dummy "чучел/о" lab_room
+    with description "Чучело без карманов.",
+    name 'чучел',
+    add_to_scope DummyAddPin,
+    has animate neuter;
+
+Object pin "булавк/а" dummy
+    with description "Булавка на чучеле.",
+    name 'булавк' 'булав',
+    has female;
+
+! n=4 player inside enterable
+Object crate "больш/ой ящик/" lab_room
+    with description "Большой ящик, в который можно залезть.",
+    name 'больш' 'ящик',
+    has enterable container open male;
+
+! n=8 opaque non-container parent
+Object panel "панел/ь" lab_room
+    with description "Закрытая панель.",
+    name 'панел',
+    add_to_scope PanelAddChip,
+    has female;
+
+Object chip "микросхем/а" panel
+    with description "Микросхема за панелью.",
+    name 'микросхем' 'микросхемк',
+    has female;
+
+! n=5 already held (duplicate take)
+Object marble "стеклянн/ый шарик/" lab_room
+    with description "Стеклянный шарик.",
+    name 'стеклян' 'шарик',
+    has male;
+
+! n=12 capacity (CapPrepare sets player.capacity = 2)
+Object pebble_a "гальк/а" lab_room
+    with description "Галька.",
+    name 'гальк' 'галь',
+    has female;
+
+Object pebble_b "камеш/ек" lab_room
+    with description "Камешек.",
+    name 'камеш' 'камешек',
+    has male;
+
+Object pebble_c "облом/ок" lab_room
+    with description "Обломок.",
+    name 'облом',
+    has male;
+
+! n=13 SACK_OBJECT (рюкзак и предметы только здесь, не на полигоне)
+Object backpack "рюкзак/" sack_room
+    with description "Большой и вместительный рюкзак.",
+    name 'рюкзак' 'рюкз',
+    has container openable open male;
+
+Object sack_pebble_a "оскол/ок" sack_room
+    with description "Осколок.",
+    name 'оскол',
+    has male;
+
+Object sack_pebble_b "крошк/а" sack_room
+    with description "Крошка.",
+    name 'крош',
+    has female;
+
+!============================================================================
+Include "RussiaG";

@@ -39,14 +39,23 @@ python3 ./regtest.py _Tests/template.test --vital
 
 После копирования (например, `version.inf` / `version.test`) добавьте в `test.sh` строку компиляции и строку `regtest.py` с теми же флагами, что у остальных наборов.
 
+Набор `inflection`: после правок в `RusMCE.h` или `_Sources/inflection.inf` пересоберите `.ulx` и обновите золотой транскрипт:
+
+```sh
+cd tests
+inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D _Sources/inflection.inf
+python3 ./regenerate_inflection_test.py
+python3 ./regtest.py _Tests/inflection.test --vital
+```
+
 ## Текущее покрытие кода тестами
 
 - [x] Навигация
 - [x] Игровые глаголы
-- [ ] Мета-глаголы для дебага
+- [x] Мета-глаголы для дебага (частично: `inflection.test` — `мета! форм`)
 
 ### Прочее
 
-- [ ] Уточнения
-- [ ] Падежные склонения
+- [x] Уточнения (`ambiguity.test`)
+- [x] Падежные склонения (частично: `inflection.test`, `declension.test`)
 - [ ] Числительные

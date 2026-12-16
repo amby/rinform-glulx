@@ -96,6 +96,17 @@ Constant ocPL =   4;  ! Множественное число
   else        return ocSM;
 ];
 
+! Род объекта (независимо от множественного числа).
+[ objGender obj;
+  if (obj has neuter) {
+    return ocSN;
+  } else if (obj has female || obj has fem_grammar) {
+    return ocSF;
+  } else {
+    return ocSM;
+  }
+];
+
 ! (Режим отладки генератора падежей)
 Constant DEBUG_CASES = false;
 
@@ -105,56 +116,111 @@ Constant ADJ_TOP = 64;
 
 ! SM_Req: запрос к таблице падежей (#nreq)
 ! (ед. число, мужской род)
-[ SM_Req csID nreq;
+[ SM_Req csID nreq prch animate _;
+  _ = _;
 
   switch (nreq) {
 
   ! II склонение, на согласный:
   ! (дом, снег, баран, кнут, мир, парад):
   ! -, -а, -у, -, -ом, -е
-  0:  switch (csID) {
+  0, 1:  switch (csID) {
   csNom:  return 0;
   csGen:  return 'а//';
   csDat:  return 'у//';
-  csAcc:  return 0;
-  csIns:  return 'ом';
+  csAcc:  if (animate) return 'а//'; else return 0;
+  csIns:  if (nreq == 0) return 'ом'; else return 'ым';
   csPre:  return 'е//';
   }
 
   ! II склонение, на -ь:
   ! (снегирь, апрель, пароль, кремень, фонарь, окунь, медведь):
   ! -ь, -я, -ю, -ь, -ем, -е
-  1:  switch (csID) {
+  2:  switch (csID) {
   csNom:  return 'ь//';
   csGen:  return 'я//';
   csDat:  return 'ю//';
-  csAcc:  return 'ь//';
+  csAcc:  if (animate) return 'я//'; else return 'ь//';
   csIns:  return 'ем';
   csPre:  return 'е//';
   }
 
   ! II склонение, на -й:
-  ! (иней, лакей, зной, май):
-  ! -й, -я, -ю, -й, -ем, -е
-  2:  switch (csID) {
+  ! (иней, лакей, зной, май) -> окончание в предл. падеже -е:
+  ! (литий, планетарий, крематорий, Евгений, Василий) -> окончание в предл. падеже -и:
+  ! -й, -я, -ю, -й, -ем, -е/и
+  3:  switch (csID) {
   csNom:  return 'й//';
   csGen:  return 'я//';
   csDat:  return 'ю//';
-  csAcc:  return 'й//';
+  csAcc:  if (animate) return 'я//'; else return 'й//';
   csIns:  return 'ем';
+  csPre:
+    if (prch == 'и') {
+      return 'и//';
+    } else {
+      return 'е//';
+    }
+  }
+
+  ! I склонение, на -а
+  ! (домина, мужчина, папа, дедушка, юноша, слуга, воевода)
+  ! -а, -и/ы, -е, -у, -ой/ей, -е
+  4: switch (csID) {
+    csNom:  return 'а//';
+    csGen:
+      switch (prch) {
+        'н', 'д', 'р':
+          return 'ы//';
+        default:
+          return 'и//';
+      }
+    csDat:  return 'е//';
+    csAcc: return 'у//';
+    csIns:
+      switch (prch) {
+        'ж', 'ш':
+          return 'ей';
+        default:
+          return 'ой';
+      }
+    csPre:  return 'е//';
+  }
+
+  ! I склонение, на -я:
+  ! (дядя, тятя, дедуля, батя, судья, тихоня, грязнуля)
+  ! -я, -и, -е, -ю, -ей, -е
+  5: switch (csID) {
+    csNom:  return 'я//';
+    csGen:  return 'и//';
+    csDat:  return 'е//';
+    csAcc:  return 'ю//';
+    csIns:  return 'ей';
+    csPre:  return 'е//';
+  }
+
+  ! II склонение, на о:
+  ! (домишко, городишко, лесишко, голосишко, батько, дядько, Гаврило):
+  ! -о, -а, -у, -о, -ом, -е
+  6:  switch (csID) {
+  csNom:  return 'о//';
+  csGen:  if (prch == 'л') return 'ы//'; return 'и//';
+  csDat:  if (animate) return 'е//'; else return 'у//';
+  csAcc:  if (animate) return 'у//'; else return 'о//';
+  csIns:  if (animate) return 'ой'; else return 'ом';
   csPre:  return 'е//';
   }
 
-  ! II склонение, на -ий:
-  ! (литий, планетарий, крематорий, Евгений, Василий):
-  ! -ий, -ия, -ию, -ий, -ием, -ии
-  3:  switch (csID) {
-  csNom:  return 'ий';
-  csGen:  return 'ия';
-  csDat:  return 'ию';
-  csAcc:  return 'ий';
-  csIns:  return 'ием';
-  csPre:  return 'ии';
+  ! II склонение, на е:
+  ! (домище, городище, котище, ножище, волчище, паучище, голосище, носище, ветрище):
+  ! -е, -а, -у, -о, -ом, -е
+  7:  switch (csID) {
+  csNom:  return 'е//';
+  csGen:  return 'а//';
+  csDat:  return 'у//';
+  csAcc:  return 'е//';
+  csIns:  return 'ем';
+  csPre:  return 'е//';
   }
 
   ! Прилагательные, на -ый:
@@ -164,7 +230,7 @@ Constant ADJ_TOP = 64;
   csNom:  return 'ый';
   csGen:  return 'ого';
   csDat:  return 'ому';
-  csAcc:  return 'ый';
+  csAcc:  if (animate) return 'ого'; else return 'ый';
   csIns:  return 'ым';
   csPre:  return 'ом';
     }
@@ -176,21 +242,33 @@ Constant ADJ_TOP = 64;
   csNom:  return 'ой';
   csGen:  return 'ого';
   csDat:  return 'ому';
-  csAcc:  return 'ой';
-  csIns:  return 'ым';
+  csAcc:  if (animate) return 'ого'; else return 'ой';
+  csIns:  
+    switch (prch) {
+      'г', 'к', 'х', 'ж', 'ш', 'ч', 'щ':
+        return 'им';
+      default:
+        return 'ым';
+    }
   csPre:  return 'ом';
   }
 
   ! Прилагательные, на -ий:
-  ! (синий, средний, хороший):
+  ! (синий, сладкий, средний, хороший, сущий, свежий, горячий, тихий):
   ! -ий, -его, -ему, -ий, -им, -ем
   66:   switch (csID) {
   csNom:  return 'ий';
   csGen:  return 'его';
   csDat:  return 'ему';
-  csAcc:  return 'ий';
+  csAcc:  if (animate) return 'его'; else return 'ий';
   csIns:  return 'им';
-  csPre:  return 'ем';
+  csPre:  
+    switch (prch) {
+      'н', 'х', 'ж', 'ш', 'ч', 'щ':
+        return 'ем';
+      default:
+        return 'ом';
+    }
   }
 
   } ! switch (nreq)
@@ -200,32 +278,47 @@ return -1;
 
 ! SF_Req: запрос к таблице падежей (#nreq)
 ! (ед. число, женский род)
-[ SF_Req csID nreq;
+[ SF_Req csID nreq prch animate _;
+  prch = prch;
+  animate = animate;
+  _ = _;
 
   switch (nreq) {
 
   ! I склонение, на -а:
-  ! (вода, стрела, зола, комната):
-  ! -а, -ы, -е, -у, -ой, -е
+  ! (вода, стрела, зола, комната, книга, рука, сваха, сажа, каша, круча, чаща, птица):
+  ! -а, -ы/и, -е, -у, -ой/ей, -е
   0:  switch (csID) {
   csNom:  return 'а//';
-  csGen:  return 'ы//';
+  csGen:
+    switch (prch) {
+      'г', 'к', 'х', 'ж', 'ш', 'ч', 'щ':
+        return 'и//';
+      default:
+        return 'ы//';
+    }
   csDat:  return 'е//';
   csAcc:  return 'у//';
-  csIns:  return 'ой';
+  csIns:
+    switch (prch) {
+      'ж', 'ш', 'ч', 'щ', 'ц':
+        return 'ей';
+      default:
+        return 'ой';
+    }
   csPre:  return 'е//';
   }
 
   ! I склонение, на -я:
-  ! (земля, башня):
-  ! -я, -и, -е, -ю, -ей, -е
+  ! (земля, башня, деревня, сессия, лекция, пародия, агония):
+  ! -я, -и, -е/и, -ю, -ей, -е/и
   1:  switch (csID) {
   csNom:  return 'я//';
   csGen:  return 'и//';
-  csDat:  return 'е//';
+  csDat:  if (prch == 'и') return 'и//'; return 'е//';
   csAcc:  return 'ю//';
   csIns:  return 'ей';
-  csPre:  return 'е//';
+  csPre:  if (prch == 'и') return 'и//'; return 'е//';
     }
 
   ! III склонение, на -ь:
@@ -240,34 +333,22 @@ return -1;
   csPre:  return 'и//';
     }
 
-  ! I склонение, на -ия:
-  ! (сессия, лекция, пародия, агония):
-  ! -ия, -ии, -ии, -ию, -ией, -ии
-  3:  switch (csID) {
-  csNom:  return 'ия';
-  csGen:  return 'ии';
-  csDat:  return 'ии';
-  csAcc:  return 'ию';
-  csIns:  return 'ией';
-  csPre:  return 'ии';
-    }
-
-  ! Прилагательные, на -ая:
-  ! (красная, большая, приятная):
-  ! -ая, -ой, -ой, -ую, -ой, -ой
-  64: switch (csID) {
+  ! Прилагательные и существительные, на -ая:
+  ! (красная, большая, приятная, столовая, гостиная, запятая, прихожая, рабочая, нищая, младшая):
+  ! -ая, -ой/ей, -ой/ей, -ую, -ой/ей, -ой/ей
+  64, 65: switch (csID) {
   csNom:  return 'ая';
-  csGen:  return 'ой';
-  csDat:  return 'ой';
+  csGen:  if (nreq == 64) return 'ой'; else return 'ей';
+  csDat:  if (nreq == 64) return 'ой'; else return 'ей';
   csAcc:  return 'ую';
-  csIns:  return 'ой';
-  csPre:  return 'ой';
+  csIns:  if (nreq == 64) return 'ой'; else return 'ей';
+  csPre:  if (nreq == 64) return 'ой'; else return 'ей';
     }
 
   ! Прилагательные, на -яя:
   ! (синяя, средняя):
   ! -яя, -ей, -ей, -юю, -ей, -ей
-  65: switch (csID) {
+  66: switch (csID) {
   csNom:  return 'яя';
   csGen:  return 'ей';
   csDat:  return 'ей';
@@ -283,7 +364,10 @@ return -1;
 
 ! SN_Req: запрос к таблице падежей (#nreq)
 ! (ед. число, средний род)
-[ SN_Req csID nreq;
+[ SN_Req csID nreq prch animate _;
+  prch = prch;
+  animate = animate;
+  _ = _;
 
   switch (nreq) {
 
@@ -300,33 +384,21 @@ return -1;
     }
 
   ! II склонение, на -е:
-  ! (поле, ложе):
-  ! -е, -я, -ю, -е, -ем, -е
+  ! (поле, ложе, море, платье, известие, занятие, приветствие, мышление):
+  ! -е, -я, -ю, -е, -ем, -е/и
   1:  switch (csID) {
   csNom:  return 'е//';
   csGen:  return 'я//';
   csDat:  return 'ю//';
   csAcc:  return 'е//';
   csIns:  return 'ем';
-  csPre:  return 'е//';
-    }
-
-  ! II склонение, на -ие:
-  ! (известие, занятие, приветствие, мышление):
-  ! -ие, -ия, -ию, -ие, -ием, -ии
-  2:  switch (csID) {
-  csNom:  return 'ие';
-  csGen:  return 'ия';
-  csDat:  return 'ию';
-  csAcc:  return 'ие';
-  csIns:  return 'ием';
-  csPre:  return 'ии';
+  csPre:  if (prch == 'и') return 'и//'; return 'е//';
     }
 
   ! Разносклоняемое, на -я:
   ! (время, племя, имя, знамя):
   ! -я, -ени, -ени, -я, -енем, -ени
-  3:  switch (csID) {
+  2:  switch (csID) {
   csNom:  return 'я//';
   csGen:  return 'ени';
   csDat:  return 'ени';
@@ -336,19 +408,25 @@ return -1;
     }
 
   ! Прилагательные, на -ое:
-  ! (красное, малое, мертвое):
-  ! -ое, -ого, -ому, -ое, -ым, -ом
+  ! (красное, малое, мертвое, дорогое, высокое, тихое, чухое, большое, горячее, общее):
+  ! -ое, -ого, -ому, -ое, -ым/им, -ом
   64: switch (csID) {
   csNom:  return 'ое';
   csGen:  return 'ого';
   csDat:  return 'ому';
   csAcc:  return 'ое';
-  csIns:  return 'ым';
+  csIns:
+    switch (prch) {
+      'г', 'к', 'х', 'ж', 'ш', 'ч', 'щ':
+        return 'им';
+      default:
+        return 'ым';
+    }
   csPre:  return 'ом';
     }
 
   ! Прилагательные, на -ее:
-  ! (синее, среднее):
+  ! (синее, среднее, летнее, древнее):
   ! -ее, -его, -ему, -ее, -им, -ем
   65: switch (csID) {
   csNom:  return 'ее';
@@ -366,30 +444,149 @@ return -1;
 
 ! PL_Req: запрос к таблице падежей (#nreq)
 ! (мн. число)
-[ PL_Req csID nreq;
+[ PL_Req csID nreq prch animate gender;
+
+  if (animate && csID == csAcc) {
+    csID = csGen;
+  }
 
   switch (nreq) {
 
   ! TMP: нерегулярность Gen Pl
 
-  ! Множественное, на -и:
-  ! (овраги, цели, недели):
-  ! -и, -ов/-ей/-, -ам/-ям, -и, -ами/-ями, -ах/-ях
-  0:  switch (csID) {
-  csNom:  return 'и//';
-  csGen:  return 'ев';      ! TMP: не всегда! - ей, 
-  csDat:  return 'ям';
-  csAcc:  return 'и//';
-  csIns:  return 'ями';
-  csPre:  return 'ях';
-    }
+  0, 1, 2: switch (prch) {
+    'г', 'х', 'к':
+      ! Множественное, на -и (-ги, -хи, -ки):
+      ! (овраги, круги, катки, орехи, замки), окончание в род. падеже -ов:
+      ! (ученики, мальчики, волки, быки), окончание в род. падеже -ов, animate, csAcc => csGen:
+      ! (сороки, табакерки, скакалки, скалки), окончание в род. падеже нулевое, если женский род:
+      ! (яблочки, словечко, сердечки, гнёздышки, зёрнышки, яблоки, веки), окончание в род. падеже нулевое, если средний род:
+      ! (очки), окончание в род. падеже -ов, если средний род:
+      switch (csID) {
+        csNom:  return 'и//';
+        csGen:
+          switch (gender) {
+            ocSF: return 0;
+            ocSN:
+              if (nreq == 0) {
+                return 0;
+              } else {
+                return 'ов';
+              }
+            default: return 'ов';
+          }
+        csDat:  return 'ам';
+        csAcc:  return 'и//';
+        csIns:  return 'ами';
+        csPre:  return 'ах';
+      }
+    'ж', 'ш', 'щ', 'ч':
+      ! Множественное, на -и (-жи, -ши, -чи):
+      ! (экипажи, ножи, этажи, миражи, пейзажи, вожжи), окончание в род. падеже -ей:
+      ! (пажи, стражи, моржи, ежи, стрижи), окончание в род. падеже -ей, animate, csAcc => csGen:
+      ! (кожи, лужи, ложи, рожи, кражи), окончание в род. падеже нулевое:
+
+      ! (уши, камыши, шалаши, марши, гуляши), окончание в род. падеже -ей:
+      ! (мыши, ерши, вши, малыши, торгаши), окончание в род. падеже -ей, animate, csAcc => csGen:
+      ! (крыши, души, туши, чаши, ниши), окончание в род. падеже нулевое:
+
+      ! (плащи, борщи, овощи, плющи, хвощи, вещи), окончание в род. падеже -ей:
+      ! (лещи, клещи, товарищи, хрущи, хлыщи), окончание в род. падеже -ей, animate, csAcc => csGen:
+      ! (рощи, чащи, гущи, тёщи, лапищи, ручищи), окончание в род. падеже нулевое:
+      ! (тёщи, рыбищи, бабищи, жучищи), окончание в род. падеже нулевое, animate, csAcc => csGen:
+
+      ! (врачи, ключи, мечи, лучи, кирпичи, палачи), окончание в род. падеже -ей:
+      ! (грачи, ткачи, богачи, силачи, лихачи), окончание в род. падеже -ей, animate, csAcc => csGen:
+      ! (дачи, тучи, кучи, плечи, передачи), окончание в род. падеже нулевое:
+      switch (csID) {
+        csNom:  return 'и//';
+        csGen:
+          if (nreq == 0) {
+            return 'ей';
+          } else {
+            return 0;
+          }
+        csDat:  return 'ам';
+        csAcc:  return 'и//';
+        csIns:  return 'ами';
+        csPre:  return 'ах';
+      }
+    'л', 'н', 'т', 'п', 'д', 'з', 'р':
+      ! Множественное, на -и (-ли, -ни, -ти, -пи, -ди, -зи, -ри):
+      ! (гантели, качели, водоросли, кегли, цели), окончание в род. падеже -ей:
+      ! (стили, рули, костыли, стебли, портфели, пароли), окончание в род. падеже -ей:
+      ! (грабли, ходули, недели, вафли, сабли), окончание в род. падеже -ь:
+      ! (цапли, косули, бабули, дедули, грязнули, красотули), окончание в род. падеже -ь, animate, csAcc => csGen: 
+
+      ! (тени, ступени, пни, простыни, дни, камни), окончание в род. падеже -ей:
+      ! (олени, тюлени, лани, кони, лини), окончание в род. падеже -ей, animate, csAcc => csGen:
+      ! (бани, кухни, деревни, святыни, пустыни), окончание в род. падеже -ь:
+      ! (богини, барыни, няни, героини, барышни), окончание в род. падеже -ь, animate, csAcc => csGen:
+      ! (вишни, песни, пекарни, пашни, басни), окончание в род. падеже нулевое.
+
+      ! (части, власти, новости, кисти, сети), окончание в род. падеже -ей:
+      ! (гости, дети, тёти, тести, бати), окончание в род. падеже -ей, animate, csAcc => csGen:
+
+      ! (степи, цепи, топи, копи, насыпи, крепи), окончание в род. падеже -ей:
+      ! (выпи), окончание в род. падеже -ей, animate, csAcc => csGen:
+
+      ! (дожди, гвозди, жёлуди, груди, жерди, пряди), окончание в род. падеже -ей:
+      ! (дяди, вожди, лебеди, медведи, лошади), окончание в род. падеже -ей, animate, csAcc => csGen:
+
+      ! (грязи, связи, мази, перевязи, вязи), окончание в род. падеже -ей:
+      ! (мрази, князи, ферзи), окончание в род. падеже -ей, animate, csAcc => csGen:
+
+      ! (словари, фонари, сухари, алтари, двери, ноздри), окончание в род. падеже -ей:
+      ! (секретари, лекари, бунтари, цари, звери, матери), окончание в род. падеже -ей, animate, csAcc => csGen:
+      switch (csID) {
+        csNom:  return 'и//';
+        csGen:
+          switch (nreq) {
+            0: return 'ей';
+            1: return 'ь//';
+            2: return 0;
+          }
+        csDat:  return 'ям';
+        csAcc:  return 'и//';
+        csIns:  return 'ями';
+        csPre:  return 'ях';
+      }
+    default:
+      ! Множественное, на -и (-ои, -еи, -аи, -ии):
+      ! (бои, музеи, трамваи, сараи, слои, критерии, санатории), окончание в род. падеже -ев:
+      ! (герои, евреи, попугаи, гении), окончание в род. падеже -ев, animate, csAcc => csGen:
+      ! (лекции, копии, идеи, змеи, стаи, сваи), окончание в род. падеже -й, если женский род:
+      switch (csID) {
+        csNom:  return 'и//';
+        csGen:  
+          if (gender == ocSF) {
+            return 'й//';
+          } else {
+            return 'ев';
+          }
+        csDat:  return 'ям';
+        csAcc:  return 'и//';
+        csIns:  return 'ями';
+        csPre:  return 'ях';
+      }
+  }
 
   ! Множественное, на -ы:
-  ! (работы, солдаты, заботы, закаты):
-  ! -ы, -ов/-ей/-, -ам/-ям, -и, -ами/-ями, -ах/-ях
-  1:  switch (csID) {
+  ! (столы, мосты, заводы, цветы, шкафы, огурцы), окончание в род. падеже -ов:
+  ! (отцы, тигры, скаты, студенты, актеры, авторы), окончание в род. падеже -ов, animate, csAcc => csGen:
+  ! (месяцы, танцы, огурцы, хлебцы, колодцы, пяльцы), окончание в род. падеже -ев:
+  ! (немцы, старцы, беженцы, индейцы, владельцы), окончание в род. падеже -ев, animate, csAcc => csGen:
+  ! (комнаты, квартиры, головы, скалы, лампы), окончание в род. падеже нулевое:
+  ! (рыбы, солдаты, сестры, птицы, сироты), окончание в род. падеже нулевое, animate, csAcc => csGen:
+  ! -ы, -ов/-ев/-, -ам/-ям, -и, -ами/-ями, -ах/-ях
+  3, 4, 5:  switch (csID) {
   csNom:  return 'ы//';
-  csGen:  return 'ов';      ! TMP: не всегда!
+  csGen:
+    switch (nreq) {
+      3: return 'ов';
+      4: return 'ев';
+      5: return 0;
+    }
   csDat:  return 'ам';
   csAcc:  return 'ы//';
   csIns:  return 'ами';
@@ -397,11 +594,19 @@ return -1;
     }
 
   ! Множественное, на -а:
-  ! (облака, дома, номера):
-  ! -а, -ов, -ам, -а, -ами, -ах
-  2:  switch (csID) {
+  ! (облака, дома, номера, города, леса, острова), окончание в род. падеже -ов:
+  ! (слова, окна, дела, тела, колеса, небеса), окончание в род. падеже нулевое:
+  ! (мастера, повара, господа, доктора), окончание в род. падеже -ов, animate, csAcc => csGen:
+  ! (котята, телята, утята, ребята, существа, божества), окончание в род. падеже нулевое, animate, csAcc => csGen:
+  ! -а, -ов/-, -ам, -а, -ами, -ах
+  6, 7:  switch (csID) {
   csNom:  return 'а//';
-  csGen:  return 'ов';
+    csGen:
+    if (nreq == 6) {
+      return 'ов';
+    } else {
+      return 0;
+    }
   csDat:  return 'ам';
   csAcc:  return 'а//';
   csIns:  return 'ами';
@@ -409,55 +614,28 @@ return -1;
     }
 
   ! Множественное, на -я:
-  ! (поля, моря, якоря):
-  ! -я, -ей, -ям, -я, -ями, -ях
-  3:  switch (csID) {
+  ! (поля, моря, якоря, тополя, лагеря, ружья), окончание в род. падеже -ей:
+  ! (учителя, егеря, друзья, князья, мужья, сыновья), окончание в род. падеже -ей, animate, csAcc => csGen:
+  ! (края, листья, стулья, прутья, колья), окончание в род. падеже -ев:
+  ! (братья, зятья, подмастерья, кумовья), окончание в род. падеже -ев, animate, csAcc => csGen:
+  ! (здания, знания, события, ущелья, побережья), окончание в род. падеже -й:
+  ! -я, -ев/ей/ий, -ям, -я, -ями, -ях
+  8, 9, 10:  switch (csID) {
   csNom:  return 'я//';
-  csGen:  return 'ей';
+  csGen:
+    switch (nreq) {
+      8: return 'ей';
+      9: return 'ев';
+      10: return 'й//';
+    }
   csDat:  return 'ям';
   csAcc:  return 'я//';
   csIns:  return 'ями';
   csPre:  return 'ях';
     }
 
-  ! Множественное, на -ья:
-  ! (листья, деревья, коренья, стулья, перья):
-  ! -ья, -ьев, -ьям, -ья, -ьями, -ьях
-  4:  switch (csID) {
-  csNom:  return 'ья';
-  csGen:  return 'ьев';
-  csDat:  return 'ьям';
-  csAcc:  return 'ья';
-  csIns:  return 'ьями';
-  csPre:  return 'ьях';
-    }
-
-  ! Множественное, на -ия:
-  ! (изделия, решения, стремления, понятия):
-  ! -ия, -ий, -иям, -ия, -иями, -иях
-  5:  switch (csID) {
-  csNom:  return 'ия';
-  csGen:  return 'ий';
-  csDat:  return 'иям';
-  csAcc:  return 'ия';
-  csIns:  return 'иями';
-  csPre:  return 'иях';
-    }
-
-  ! Множественное, на -ии:
-  ! (станции, реляции, апатии):
-  ! -ия, -ий, -иям, -ия, -иями, -иях
-  6:  switch (csID) {
-  csNom:  return 'ии';
-  csGen:  return 'ий';
-  csDat:  return 'иям';
-  csAcc:  return 'ии';
-  csIns:  return 'иями';
-  csPre:  return 'иях';
-    }
-
   ! Прилагательные, на -ые:
-  ! (красные, опасные, тяжелые):
+  ! (красные, опасные, тяжелые, новые, веселые):
   ! -ые, -ых, -ым, -ые, -ыми, -ых
   64: switch (csID) {
   csNom:  return 'ые';
@@ -485,58 +663,17 @@ return -1;
 return -1;
 ];  ! PL_Req
 
-! Ending PostProcess (as after 'prch')
-[ EndingPost u prch;
-  if (u) {
-  ! Модификация после 'г'/'к'/'х'/'ж'/'ш'/'ч'/'щ':
-  ! сапог -> сапоги, клубок -> клубки, сполох -> сполохи
-  if (prch == 'г' or 'к' or 'х' or 'ж' or 'ш' or 'ч' or 'щ')
-    switch (u) {
-    'ы//':    return 'и//';
-    'ый':   return 'ий';
-    'ые':   return 'ие';
-    'ым':   return 'им';
-    'ыми':    return 'ими';
-    'ых':   return 'их';
-    }
-
-  ! TMP: больше вариантов!
-
-  ! после ц: ов, ом -> ев, ем (если окончание безударное)
-  ! после ж, ш: я -> а, ю -> у
-  }
-
-  return u;
-];
-
-! Ending PreProcess (as after 'prch')
-[ EndingPre u prch;
-  if (u) {
-    if (prch == 'г' or 'к' or 'х' or 'ж' or 'ш' or 'ч' or 'щ')
-      switch (u) {
-        'и//':    return 'ы//';
-        'ий':   return 'ый';
-        'ие':   return 'ые';
-        'им':   return 'ым';
-        'ими':    return 'ыми';
-        'их':   return 'ых';
-      }
-  }
-
-  return u;
-  ];
-
 ! CCaseEnd:
 ! перевести падежное окончание (start..end) в соответствующий падеж (csID)
 ! ocFN - генератор окончаний; disc - дискриминатор; prch - символ перед окончанием
-[ CCaseEnd start end csID ocFN disc prch
+[ CCaseEnd start end csID ocFN disc prch animate gender
   i u v;
 
-  v = EndingPre (DL (start, (end-start)/4), prch);
+  v = DL (start, (end-start)/4);
 
   ! Выполнить поиск по таблицам...
   for (i = 0: : ++ i) {
-    u = indirect (ocFN, csNom, i);
+    u = indirect (ocFN, csNom, i, prch, animate, gender);
 
     if (u == -1) { 
       if (i >= ADJ_TOP) ! (больше нет вариантов)
@@ -547,8 +684,9 @@ return -1;
 
       if (disc) { -- disc; continue; }
 
-      if (csID ~= csNom) u = EndingPost (indirect (ocFN, csID, i), prch);
-      else u = EndingPost (u, prch);
+      if (csID ~= csNom) {
+        u = indirect (ocFN, csID, i, prch, animate, gender);
+      }
 
       if (u) print (address) u;
       return;
@@ -558,7 +696,7 @@ return -1;
 
 ! Специфичная версия для 'LanguageRefers'
 
-[ EndingLookup addr len csID
+[ EndingLookup addr len csID prch animate gender
   v u ocFN i;
 
   if (csID == 0) rtrue;     !! (любой падеж допустим)
@@ -573,9 +711,9 @@ return -1;
 
   for (::) {
     for (i = 0: : ++ i) {
-      u = indirect (ocFN, csID, i);
+      u = indirect (ocFN, csID, i, prch, animate, gender);
 
-      if (u == -1) { 
+      if (u == -1) {
         if (i >= ADJ_TOP) break;  ! (больше нет вариантов)
         else i = ADJ_TOP - 1;   ! (прилагательные)
       }
@@ -700,12 +838,51 @@ Global csLRU = 0;
   return retval;
 ];
 
+! Нормализация падежа.
+! Для одушевленных объектов (animate или anim_grammar) Acc -> Gen
+! (мужской род 2-е склонение или множественное число)
+[ NormalizeCase obj csID;
+  
+  if (csID ~= csAcc || ~(obj has animate || obj has anim_grammar)) {
+    return csID;
+  }
+
+  if (obj has pluralname) {
+    return csGen;
+  }
+
+  if (obj has male && GetNameLastChar(obj) ~= 'а' or 'я') {
+    csID = csGen;
+  }
+
+  return csID;
+];
+
+! Последний символ краткого имени объекта (short name), без хвостовых «!».
+! Пустое имя или только «!» → 0.
+[ GetNameLastChar obj
+  i;
+
+  Scratch-->0 = VM_PrintToBuffer(Scratch, ScrLen, obj);
+  i = Scratch-->0;
+
+  while (i > 0 && Scratch-->i == '!') {
+    --i;
+  }
+
+  if (i == 0) {
+    return 0;
+  }
+
+  return Scratch-->i;
+];
+
 ! LanguageRefers
 ! Запрос от парсера:
 ! может ли слово #wnum в данном контексте обращаться к объекту obj?
 
 [ LanguageRefers obj wnum
-  adr len end w csID;
+  adr len end w csID animate gender;
 
   adr = WordAddress(wnum); len = WordLength(wnum);
 
@@ -716,16 +893,15 @@ Global csLRU = 0;
     rfalse;
   }
 
-  ! Для одушевленных предметов Acc -> Gen
-  ! (мужской род или множественное число)
   csID = csLR;
-  if (csID == csAcc && (obj has animate || obj has anim_grammar) &&
-      (obj has male && obj hasnt fem_grammar || obj has pluralname))
-    csID = csGen;
+  ! csID = NormalizeCase (obj, csLR);
+
+  gender = objGender(obj);
+  animate = obj has animate || obj has anim_grammar;
 
   for (end = len: end ~= 0: -- end) {
     w = DL (adr, end);
-    if (w ~= 0 && WordInProperty (w, obj, name) && EndingLookup (adr + end * 4, len - end, csID))
+    if (w ~= 0 && WordInProperty (w, obj, name) && EndingLookup (adr + end * 4, len - end, csID, adr-->(end-1), animate, gender))
       rtrue;
   }
 
@@ -739,7 +915,7 @@ Array Scratch --> ScrLen;
 ! перевести имя объекта (obj) в соответствующий падеж (csID)
 
 [ CCase obj csID ucase as_obj
-  i dlm limit ocFN;
+  i dlm limit ocFN lstch prch animate gender;
 
   #iftrue DEBUG_CASES;
 
@@ -780,11 +956,10 @@ Array Scratch --> ScrLen;
     default:  return;
   }
 
-  ! Для одушевленных предметов Acc -> Gen
-  ! (мужской род или множественное число)
-  if (csID == csAcc && (obj has animate || obj has anim_grammar) &&
-      (obj has male && obj hasnt fem_grammar || obj has pluralname))
-    csID = csGen;
+  ! csID = NormalizeCase (obj, csID);
+
+  gender = objGender(obj);
+  animate = obj has animate || obj has anim_grammar;
 
   if (csID ~= 0) {
     Scratch-->0 = VM_PrintToBuffer(Scratch, ScrLen, obj);
@@ -794,18 +969,24 @@ Array Scratch --> ScrLen;
     }
 
     dlm = 0;
+    lstch = 0; ! Last seen character (excluding '!', '/' and ' '). 
+    prch = 0; ! Previous character.
     limit = Scratch-->0;
     for (i = 1: i <= limit: ++ i) {
       if (Scratch-->i == '/') {
         if (dlm == 0) { 
           dlm = Scratch + i * 4; 
+          prch = lstch;
         } else {  
-          CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4);
+          CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4, prch, animate, gender);
           dlm = 0;
         }
       } else {  
+        if (Scratch-->i ~= '!' or ' ') {
+          lstch = Scratch-->i;
+        }
         if (dlm ~= 0 && Scratch-->i == ' ') {
-          CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4);
+          CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4, prch, animate, gender);
           dlm = 0;
         }
 
@@ -814,7 +995,7 @@ Array Scratch --> ScrLen;
     }
 !
     if (dlm ~= 0) { 
-      CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4); 
+      CCaseF (obj, ocFN, csID, dlm + 4, Scratch + i * 4, prch, animate, gender); 
     }
   } else {
     print (object) obj;
@@ -823,13 +1004,14 @@ Array Scratch --> ScrLen;
   #endif;
 ];
 
-[ CCaseF obj ocFN csID beg end disc;
+[ CCaseF obj ocFN csID beg end prch animate gender
+  disc;
 
   ! (discriminator present?)
-  while (end-->(-1) == '!') { -- end; ++ disc; }
+  while (end-->(-1) == '!') { end = end - 4; ++ disc; }
 
   if (obj provides casegen && obj.casegen (beg, end, csID));
-  else CCaseEnd (beg, end, csID, ocFN, disc, beg-->(-2));
+  else CCaseEnd (beg, end, csID, ocFN, disc, prch, animate, gender);
 
 ];
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-TESTS=(test walking basic_meta_verbs ambiguity declension scoring system)
+TESTS=(test walking basic_meta_verbs ambiguity declension inflection scoring system take_errors)
 
 if [ $# -ge 1 ]; then
   pick=$1

@@ -1,0 +1,114 @@
+! inflection.inf — парадигмы SM/SF/SN/PL (+ прил. 64–66) через «мета! форм <имя>».
+! См. RusMCE.h. name — отдельные слова (основа + полные формы), см. ambiguity.inf.
+
+Constant Story "Тест склонения";
+Constant Headline "^Парадигмы RusMCE.h через мета! форм.^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = lab;
+    lookmode = 0;
+];
+
+Class Room has light;
+
+Room lab "Лаборатория"
+    with description "Объекты для склонения.";
+
+! SM_Req 0–3; прил. 64–66
+! Беглая «е» (камень / камня): основа «кам/» + casegen (не SM «камен/ь» → «каменя»).
+Object Stone "кам/е/н/ь" lab
+    with name 'камн' 'камень',
+    casegen [ beg end csID;
+        return ICVowel (csID, beg, end, 'е', 0);
+    ],
+    has male;
+Object Snegir "снегир/ь" lab with name 'снегирь', has male animate;
+Object Iney "ине/й" lab with name 'иней', has male;
+! -ий сущ. (3): одуш. (имена) — вин. = род.; неодуш. — вин. = им.
+Object Vasiliy "васили/й" lab with name 'василий', has male animate;
+Object Litiy "лити/й" lab with name 'литий', has male;
+! Имя + фамилия (сущ. -ий, не прил.): Евгений Онегин.
+Object Onegin "Евгени/й Онегин/!" lab with name 'онегин', has male animate;
+! Составное: «дяд/я» (SM -я → вин. дядю) + «Евген/ий»; последний символ имени — «й»,
+! GetNameLastChar не видит «я» → NormalizeCase всё равно Acc→Gen (регрессия compounds).
+Object Uncle "дяд/я Евгени/й" lab with name 'дяд' 'дядя' 'евген' 'евгений', has male animate;
+Object RedBall "красн/ый шар/" lab with name 'красн' 'красный' 'шар', has male;
+Object BigBall "больш/ой шар/" lab with name 'больш' 'большой' 'шар', has male;
+! «!» в слоте — второй совпадающий ряд (прил. 66, не сущ. 3).
+Object BlueBall "син/ий! шар/" lab with name 'син' 'синий' 'шар', has male;
+! SM 66 без «!»: прилагательное -ий (не сущ. -й).
+Object BlueBall66 "син/ий шар/" lab with name 'голубшар', has male;
+! SM 64/65: вин. одуш. (animate) vs неодуш.
+Object RedBeast "красн/ый звер/ь" lab
+    with name 'красзвер', has male animate;
+Object TinSoldier "оловянн/ый солдатик/" lab
+    with name 'оловсолд', has male anim_grammar;
+! SM 65: твор. -им после шипящего (prch ж).
+Object BigKnife "больш/ой нож/" lab with name 'больш' 'большой' 'нож', has male;
+! SM 4: муж. -а (род. -и/-ы по prch).
+Object Youth "юнош/а" lab with name 'юнош' 'юноша', has male;
+! SM 6: -о, inanimate vs animate (дат./вин./твор.).
+Object Batko "батьк/о" lab with name 'батько', has male;
+Object Gavril "гаврил/о" lab with name 'гаврил' 'гаврило', has male animate;
+! SM 7: на -е.
+Object Gorodische "городищ/е" lab with name 'городищ' 'городище', has male;
+
+! SF_Req 0–3; прил. 64–65
+Object Arrow "стрел/а" lab with name 'стрел' 'стрела', has female;
+Object Earth "земл/я" lab with name 'земл' 'земля', has female;
+Object Night "ноч/ь" lab with name 'ноч' 'ночь', has female;
+Object Session "сесси/я" lab with name 'сесс' 'сессия', has female;
+Object RedHat "красн/ая шляп/а" lab with name 'красн' 'красная' 'шляп' 'шляпа', has female;
+! SF 65 (-ая прил., род./дат. -ей).
+Object BigHat "больш/ая шляп/а" lab with name 'больш' 'большая' 'шляп' 'шляпа', has female;
+Object BlueHat "син/яя шляп/а" lab with name 'син' 'синяя' 'шляп' 'шляпа', has female;
+! SF 0: род. -и после шипящего/ц (prch г).
+Object Book "книг/а" lab with name 'книг' 'книга', has female;
+
+! SN_Req 0–3; прил. 64–65 (озеро — тот же класс -о, что облако; облака — отдельно ниже)
+Object Lake "озер/о" lab with name 'озер' 'озеро', has neuter;
+Object Field "пол/е" lab with name 'пол' 'поле', has neuter;
+Object Occupation "заняти/е" lab with name 'занят' 'занятие', has neuter;
+Object Time "врем/я" lab with name 'врем' 'время', has neuter;
+Object RedCloud "красн/ое облак/о" lab with name 'красн' 'красное' 'облак' 'облако', has neuter;
+! SN 64: твор. -им после шипящего (prch ч).
+Object HotApple "горяч/ее яблок/о" lab
+    with name 'горяч' 'горячее' 'яблок' 'яблоко', has neuter;
+Object BlueCloud "син/ее облак/о" lab with name 'син' 'синее' 'облак' 'облако', has neuter;
+
+! PL_Req: прил. 64–65; nreq по окончанию и prch (см. RusMCE.h PL_Req).
+Object WeeksDisc "недел/и!" lab with name 'недел' 'недели', has pluralname;
+! Тот же ряд -и (prch л), без «!» (первое совпадение).
+Object Soldiers "солдат/ы!!" lab with name 'солдат' 'солдаты', has pluralname animate;
+! PL -ы nreq 5 + одуш.: вин. = род.
+Object Beasts "звер/и" lab with name 'звер' 'звери', has pluralname animate;
+Object Germans "немц/ы!" lab with name 'немц' 'немцы', has pluralname animate;
+Object Tables "стол/ы" lab with name 'стол' 'столы', has pluralname;
+! PL -ы nreq 5, ж.р., одуш.
+Object Fish "рыб/ы!!" lab with name 'рыб' 'рыбы', has female pluralname animate;
+Object Circles "круг/и" lab with name 'круг' 'круги', has pluralname;
+Object Houses "дом/а" lab with name 'дом' 'дома', has pluralname;
+! PL -а nreq 7 (род. нуль).
+Object Words "слов/а!" lab with name 'слов' 'слова', has pluralname;
+Object Seas "мор/я" lab with name 'мор' 'моря', has pluralname;
+! PL -я nreq 9 / 10.
+Object Leaves "листь/я!" lab with name 'лист' 'листья', has pluralname;
+Object Products "издели/я!!" lab with name 'издел' 'изделия', has pluralname;
+Object Stations "станци/и" lab with name 'станц' 'станции', has female pluralname;
+Object RedStones "красн/ые камн/и" lab with name 'красн' 'красные' 'камн' 'камни', has pluralname;
+Object BlueStones "син/ие камн/и" lab with name 'син' 'синие' 'камн' 'камни', has pluralname;
+Object Crews "экипаж/и" lab with name 'экипаж' 'экипажи', has pluralname;
+
+! Несклоняемое мн. ч. (все падежи = «хинкали»): без «/» в short_name.
+Object Khinkali "хинкали" lab with name 'хинкали', has pluralname;
+
+Object Chest "сундук/" lab with name 'сундук', has male;
+
+! Ж.р. на -ка: «к» в основе, слот /а/
+Object Casket "шкатулк/а" lab with name 'шкатул' 'шкатулка', has female;
+
+!============================================================================
+Include "RussiaG";
