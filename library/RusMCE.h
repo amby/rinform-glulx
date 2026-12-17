@@ -838,26 +838,6 @@ Global csLRU = 0;
   return retval;
 ];
 
-! Нормализация падежа.
-! Для одушевленных объектов (animate или anim_grammar) Acc -> Gen
-! (мужской род 2-е склонение или множественное число)
-[ NormalizeCase obj csID;
-  
-  if (csID ~= csAcc || ~(obj has animate || obj has anim_grammar)) {
-    return csID;
-  }
-
-  if (obj has pluralname) {
-    return csGen;
-  }
-
-  if (obj has male && GetNameLastChar(obj) ~= 'а' or 'я') {
-    csID = csGen;
-  }
-
-  return csID;
-];
-
 ! Последний символ краткого имени объекта (short name), без хвостовых «!».
 ! Пустое имя или только «!» → 0.
 [ GetNameLastChar obj
@@ -894,7 +874,6 @@ Global csLRU = 0;
   }
 
   csID = csLR;
-  ! csID = NormalizeCase (obj, csLR);
 
   gender = objGender(obj);
   animate = obj has animate || obj has anim_grammar;
@@ -955,8 +934,6 @@ Array Scratch --> ScrLen;
     ocPL: ocFN = PL_Req;
     default:  return;
   }
-
-  ! csID = NormalizeCase (obj, csID);
 
   gender = objGender(obj);
   animate = obj has animate || obj has anim_grammar;
