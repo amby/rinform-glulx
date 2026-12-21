@@ -52,6 +52,7 @@ Tests use Andrew Plotkin's `regtest.py` framework. Located in `tests/`.
 | `_Sources/declension.inf` | `_Tests/declension.test` | Plural accusative for animate (m/f/n) and non-animate (m/f/n) objects |
 | `_Sources/inflection.inf` | `_Tests/inflection.test` | RusMCE paradigms via `мета! форм` (~53 `*` blocks): each `SM_Req`/`SF_Req`/`SN_Req`/`PL_Req` nreq row (incl. adj. 64–66), `!` slots (`синий шар`, `недели`, `Онегин/!`), animate vs `anim_grammar` (`красзвер`, `оловсолд`), `prch` branches; regen: `tests/regenerate_inflection_test.py` |
 | `_Sources/take_errors.inf` | `_Tests/take_errors.test` | Take failure messages (LanguageLM ##Take n=4–13): lab room for n=4–12; separate sack room for n=13 (SACK_OBJECT) |
+| `_Sources/parser_declension.inf` | `_Tests/parser_declension.test` | Parser `LanguageRefers` via `осмотреть`/`изучить` (cAcc) and `вынуть … из` (cAcc+cGen); mirrors key `inflection.inf` objects (`!!`, `anim_grammar`, compound names via `name` stems, `Онегин/!`, disambiguation on shared noun). Accepts parser-permissive endings (e.g. `солдатов` for PL animate acc). |
 
 ### Running tests
 

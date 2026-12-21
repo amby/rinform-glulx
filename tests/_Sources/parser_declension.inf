@@ -1,0 +1,66 @@
+! parser_declension.inf — LanguageRefers / cAcc (и род. у «у») через игровые глаголы.
+! Объекты зеркалят ключевые кейсы из inflection.inf.
+
+Constant Story "Тест парсера падежей";
+Constant Headline "^Парсер: осмотреть / изучить / вынуть (cAcc, cGen).^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = lab;
+    lookmode = 0;
+];
+
+Class Room has light;
+
+Room lab "Лаборатория"
+    with description "Полигон парсера.";
+
+! PL -ы nreq 5 (!!), одуш.: вин. = род.
+Object Soldiers "солдат/ы!!" lab
+    with name 'солдат' 'солдаты', has pluralname animate;
+
+! PL -ы nreq 5 (!!), ж. одуш.
+Object Fish "рыб/ы!!" lab
+    with name 'рыб' 'рыбы', has female pluralname animate;
+
+! PL -я nreq 10 (!!)
+Object Products "издели/я!!" lab
+    with name 'издел' 'изделия', has pluralname;
+
+Object Tables "стол/ы" lab with name 'стол' 'столы', has pluralname;
+
+! немц/ы! → nreq 4
+Object Germans "немц/ы!" lab with name 'немц' 'немцы', has pluralname animate;
+
+! SM -ий одуш.
+Object Vasiliy "васили/й" lab with name 'васили', has male animate;
+
+! SM -ий неодуш.
+Object Litiy "лити/й" lab with name 'лити', has male;
+
+! anim_grammar: вин. как одуш., без attr animate
+Object TinSoldier "оловянн/ый солдатик/" lab
+    with name 'оловянн' 'солдатик', has male anim_grammar;
+
+Object RedBeast "красн/ый звер/ь" lab
+    with name 'красн' 'звер', has male animate;
+
+Object Uncle "дяд/я Евгени/й" lab
+    with name 'дяд' 'евгени', has male animate;
+
+! Имя + фамилия; «!» на фамилии (сущ. -ий).
+Object Onegin "Евгени/й Онегин/!" lab with name 'евгени' 'онегин', has male animate;
+
+! Прилаг. + сущ. (красный зверь).
+Object GreenBeast "зелен/ый звер/ь" lab
+    with name 'зелен' 'звер', has male animate;
+
+! вынуть X (вин.) из Y (род.)
+Object Strongbox "сейф/" lab with name 'сейф', has male container open;
+
+Object Pebble "гальк/а" Strongbox with name 'гальк' 'гальку', has female;
+
+!============================================================================
+Include "RussiaG";

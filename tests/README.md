@@ -44,18 +44,24 @@ python3 ./regtest.py _Tests/template.test --vital
 ```sh
 cd tests
 inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D _Sources/inflection.inf
-python3 ./regenerate_inflection_test.py
 python3 ./regtest.py _Tests/inflection.test --vital
 ```
 
+Скрипт `regenerate_inflection_test.py` в репозитории может отсутствовать; при необходимости обновляйте `_Tests/inflection.test` вручную или добавьте регенератор по образцу из истории коммитов.
+
 ## Текущее покрытие кода тестами
 
-- [x] Навигация
-- [x] Игровые глаголы
-- [x] Мета-глаголы для дебага (частично: `inflection.test` — `мета! форм`)
+Подробная таблица: `COVERAGE.md`. Наборы в `test.sh` (десять): … `declension`, `inflection`, `parser_declension`, `scoring`, `system`, `take_errors`.
 
-### Прочее
-
+- [x] Навигация (`walking.test`)
+- [x] Игровые глаголы (`test.test`)
 - [x] Уточнения (`ambiguity.test`)
-- [x] Падежные склонения (частично: `inflection.test`, `declension.test`)
+- [x] Отказы Take n=4–13 (`take_errors.test`)
+- [x] Печать падежных парадигм RusMCE (`inflection.test` — `мета! форм`, 52 блока)
+- [x] Парсер падежей (`parser_declension.test` — `осмотреть`/`изучить`/`вынуть`; часть ожиданий пока красная)
+- [x] Мн. ч. вин. и смешанные кейсы (`declension.test`)
+- [x] Сохранение/загрузка, версия (`system.test`)
+- [x] Счёт и извещения (`scoring.test`)
+- [ ] Парсер падежей (систематически, не только печать имён)
 - [ ] Числительные
+- [ ] `fem_grammar`, `casegen`, местоимения в косвенных падежах на вводе
