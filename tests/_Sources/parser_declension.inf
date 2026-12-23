@@ -2,7 +2,7 @@
 ! Объекты зеркалят ключевые кейсы из inflection.inf.
 
 Constant Story "Тест парсера падежей";
-Constant Headline "^Парсер: осмотреть / изучить / вынуть (cAcc, cGen).^";
+Constant Headline "^Парсер: падежи через игровые глаголы (cAcc, cGen, cDat, cIns и др.).^";
 
 Include "Parser";
 Include "VerbLib";
@@ -61,6 +61,24 @@ Object GreenBeast "зелен/ый звер/ь" lab
 Object Strongbox "сейф/" lab with name 'сейф', has male container open;
 
 Object Pebble "гальк/а" Strongbox with name 'гальк' 'гальку', has female;
+
+! Для Give / Show / Insert (cDat, cGen, held cAcc).
+Object Marble "шар/" lab with name 'шар', has male;
+
+Object Peasant "крестьян/ин" lab
+    with name 'крестьян' 'крестьянин', has male animate;
+
+! Lock / Unlock (cIns + cAcc).
+Object SafeKey "ключ/" lab with name 'ключ', has male;
+
+Object Locker "сундук/" lab
+    with name 'сундук',
+    with_key SafeKey,
+    has male container openable lockable;
+
+! Enter / Exit (cAcc + cGen).
+Object Cage "клетк/а" lab
+    with name 'клетк' 'клетка', has female container open enterable;
 
 !============================================================================
 Include "RussiaG";
