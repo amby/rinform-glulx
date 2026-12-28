@@ -37,10 +37,8 @@ Object Onegin "Евгени/й Онегин/!" lab with name 'онегин', has
 Object Uncle "дяд/я Евгени/й" lab with name 'дяд' 'дядя' 'евген' 'евгений', has male animate;
 Object RedBall "красн/ый шар/" lab with name 'красн' 'красный' 'шар', has male;
 Object BigBall "больш/ой шар/" lab with name 'больш' 'большой' 'шар', has male;
-! «!» в слоте — второй совпадающий ряд (прил. 66, не сущ. 3).
-Object BlueBall "син/ий! шар/" lab with name 'син' 'синий' 'шар', has male;
 ! SM 66 без «!»: прилагательное -ий (не сущ. -й).
-Object BlueBall66 "син/ий шар/" lab with name 'голубшар', has male;
+Object BlueBall66 "син/ий шар/" lab with name 'син' 'синий' 'шар', has male;
 ! SM 64/65: вин. одуш. (animate) vs неодуш.
 Object RedBeast "красн/ый звер/ь" lab
     with name 'красзвер', has male animate;

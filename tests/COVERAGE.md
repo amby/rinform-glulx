@@ -6,7 +6,7 @@
 
 В колонке «Примечания» у покрытых действий перечислены **уникальные** команды из транскриптов. Закомментированные `>` не входят в список.
 
-Последняя сверка с набором тестов: 2026-12-22 (`test.sh`: десять наборов; `parser_declension.test` — 40 блоков `*`).
+Последняя сверка с набором тестов: 2026-12-28 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 52 блока `*`).
 
 ## Сводка
 
@@ -17,8 +17,8 @@
 | Сессионные мета-команды (выход, рестарт, сохранение, загрузка, транскрипт, запись) | Частично: `system.test` — версия, сохранение, загрузка; выход/рестарт/транскрипт по-прежнему не покрыты. |
 | Отладочная `мета!` | Частично: `inflection.test` — `форм` (DeclineSub); остальные подкоманды — нет. |
 | Вопросы уточнения | Покрыто в `ambiguity.test` (номер, слово, вложенное объект+контейнер, местоимение+контейнер, осмотр). |
-| Падежные парадигмы (печать имён) | `inflection.test` — 52 объекта, `мета! форм` / `DeclineSub` (все ряды `*_Req`, `!`/`!!`, `anim_grammar`, PL `prch`); не проверяет разбор ввода (`LanguageRefers`). |
-| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (40 `*`): `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
+| Падежные парадигмы (печать имён) | `inflection.test` — 51 объект, `мета! форм` / `DeclineSub` (все ряды `*_Req`, `!`/`!!`, `anim_grammar`, PL `prch`); прил. 66 — `син/ий шар/` (без слота `!`; см. AGENTS). Не проверяет разбор ввода (`LanguageRefers`). |
+| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (52 `*`): `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
 | Сообщения Take (отказы) | `take_errors.test` — `LanguageLM` ##Take n=4–13; n=1 — test/scoring; n=2–3 — в основном amb/decl. |
 | Числительные | Не покрыто. |
 | Качество сопоставления regtest | `LiteralCheck` — подстрочное совпадение; для парадигм лучше полные строки или `{count=1}` + уникальные фрагменты. |
@@ -79,7 +79,7 @@
 
 | Действие | Статус | Где | Примечания |
 |---|---|---|---|
-| Decline (`мета! форм`) | да | infl | 52 парадигмы в `inflection.test`. |
+| Decline (`мета! форм`) | да | infl | 51 парадигма в `inflection.test`. |
 | TraceOn / TraceOff / TraceLevel | нет | | |
 | ActionsOn / ActionsOff | нет | | |
 | RoutinesOn / RoutinesOff | нет | | |
@@ -123,12 +123,12 @@
 |---|---|---|---|
 | Take | да | test, amb, take_err, parse_decl | test/amb/take_err: см. выше. parse_decl (`cAcc`): `взять оловянного` (anim_grammar), `взять рыб`/`немцев` (##Take n=3), `взять литий` (n=1), `взять солдат` (отказ одуш. мн.), `взять изделия`. |
 | Remove | да | test, parse_decl | test: `вынуть … из/с/со бочки`, …. parse_decl: `вынуть гальку из сейфа` и `вынуть из сейфа гальку` (`cAcc`+`cGen`, прямой и обратный порядок). |
-| Drop | да | test, amb, parse_decl | test: `положить бочку`, `класть бочку`, `поставить бочку`, `бросить бочку`, `выбросить бочку`, `выкинуть бочку`, `положить бриллиант и алмаз`, `класть бриллиант и алмаз`, `поставить бриллиант и алмаз`, `бросить бриллиант и алмаз`, `выбросить бриллиант и алмаз`, `выкинуть бриллиант и алмаз`, `положить солдатика`, `бросить солдатика`. amb: `кинуть зёрна кофе`, `кинуть кофе`. parse_decl (`cAcc`): `бросить шар`. |
-| Insert | да | test, amb, parse_decl | test/amb: см. выше. parse_decl: `положить шар внутрь сейфа`, `положить внутрь сейфа шар` (`cAcc` held + `cGen`, прямой и обратный порядок). |
+| Drop | да | test, amb, parse_decl | test: `положить бочку`, `класть бочку`, `поставить бочку`, `бросить бочку`, `выбросить бочку`, `выкинуть бочку`, `положить бриллиант и алмаз`, `класть бриллиант и алмаз`, `поставить бриллиант и алмаз`, `бросить бриллиант и алмаз`, `выбросить бриллиант и алмаз`, `выкинуть бриллиант и алмаз`, `положить солдатика`, `бросить солдатика`. amb: `кинуть зёрна кофе`, `кинуть кофе`. parse_decl (`cAcc`): `бросить шарик`. |
+| Insert | да | test, amb, parse_decl | test/amb: см. выше (`в бочку` — `cAcc`). parse_decl: `положить шарик внутрь сейфа`, `внутрь сейфа шарик` (`cGen`); `положить камень в сейф` (`в`+`cAcc_noun`). |
 | PutOn | да | test | Для глаголов `положить`, `класть`, `ставить`, `поставить`, `поместить`: `шляпу на кровать`, `на кровать шляпу`, `шляпу и яблоко на кровать`, `на кровать шляпу и яблоко`. Также `положить яблоко на кровать`. |
 | Empty | да | test | `опорожнить бочку`, `вылить бочку`, `высыпать бочку`. |
 | EmptyT | да | test | `опорожнить бочку в кровать`, `вылить бочку в кровать`, `высыпать бочку в кровать`, `опорожнить бочку во кровать`, `вылить бочку во кровать`, `высыпать бочку во кровать`, `опорожнить бочку на кровать`, `вылить бочку на кровать`, `высыпать бочку на кровать`. |
-| ThrowAt | да | test, parse_decl | test: `кинуть шляпу крестьянке`, …. parse_decl: `бросить шар крестьянину` (`cDat` creature; held `cAcc`). |
+| ThrowAt | да | test, parse_decl | test: `кинуть шляпу крестьянке`, …. parse_decl: `бросить шарик крестьянину` (`cDat` creature; held `cAcc`). |
 | Wear | да | test | `надеть шляпу`, `одеть шляпу`. |
 | Disrobe | да | test | `снять шляпу`. |
 
@@ -149,12 +149,12 @@
 
 | Действие | Статус | Где | Примечания |
 |---|---|---|---|
-| Give | да | test, amb, parse_decl | test/amb: см. выше. parse_decl: `дать шар крестьянину`, `дать крестьянину шар` (`cAcc` held + `cDat`, оба порядка). |
-| Show | да | test, parse_decl | test: `показать шляпу крестьянке`, …. parse_decl: `показать шар крестьянину` (`cDat`). |
+| Give | да | test, amb, parse_decl | test/amb: см. выше. parse_decl: `дать шарик крестьянину`, `дать крестьянину шарик` (`cAcc` held + `cDat`, оба порядка). |
+| Show | да | test, parse_decl | test: `показать шляпу крестьянке`, …. parse_decl: `показать шарик крестьянину`, `показать крестьянину шарик` (`cDat`). |
 | Answer | да | test | `ответить крестьянке да`, `ответить да для крестьянки`. |
 | Tell | да | test | `сказать крестьянке про шляпу`, `сказать крестьянке о шляпе`, `сказать крестьянке об шляпе`, `сказать крестьянке обо шляпе`, `сказать повару про шляпу`, `сказать повару о шляпе`, `сказать повару об шляпе`, `сказать повару обо шляпе`, `рассказать крестьянке про шляпу`, `рассказать крестьянке о шляпе`, `рассказать крестьянке об шляпе`, `рассказать крестьянке обо шляпе`, `сообщить крестьянке про шляпу`, `сообщить крестьянке о шляпе`, `сообщить крестьянке об шляпе`, `сообщить крестьянке обо шляпе`. |
 | Ask | да | test, parse_decl | test: `у крестьянки про жизнь`, `о жизни у крестьянки`, `спросить крестьянку про жизнь`, …. parse_decl: `у крестьянина` / обратный порядок (`cGen_creat`); `спросить крестьянина про/о …`, `расспросить …` (`cAcc_creat`); отказ `у крестьянину` (дат. после `у`). **Вне области:** `спросить о <тема> <кого>` без `у` (напр. `о жизни крестьянина`) — см. § «`parser_declension.test`». |
-| AskFor | да | test, parse_decl | test: `просить помидор у крестьянки`, `просить у крестьянки помидор`, …. parse_decl: `просить шар у крестьянина` (`cGen_creat`). |
+| AskFor | да | test, parse_decl | test: `просить помидор у крестьянки`, `просить у крестьянки помидор`, …. parse_decl: `просить шарик у крестьянина`; отказ `у крестьянину`. |
 | AskTo | да | test | `рассказать крестьянке историю`, `сообщить крестьянке историю`. |
 | Order | да | test, amb | test: `крестьянка, дай мне хлеб`. amb: `кошка, возьми статую`, `кошка, иди наверх`. |
 | Kiss | да | test | `целовать крестьянку`, `поцеловать крестьянку`, `зацеловать крестьянку`, `обцеловать крестьянку`, `обнимать крестьянку`, `обнять крестьянку`, `приобнять крестьянку`. |
@@ -237,7 +237,7 @@
 
 ## `parser_declension.test` (разбор падежей)
 
-Источник: `_Sources/parser_declension.inf` (полигон `lab`, объекты по образцу `inflection.inf` + `крестьянин`, `шар`, `сейф`/`галька`, `ключ`/`сундук`, `клетка`). Регрессия: `LanguageRefers` и игровой текст с падежами в сообщениях.
+Источник: `_Sources/parser_declension.inf` (полигон `lab`, объекты по образцу `inflection.inf` + `крестьянин`, `шарик`, `синий шар`, `сейф`/`галька`, `ключ`/`сундук`, `клетка`). Регрессия: `LanguageRefers` и игровой текст с падежами в сообщениях.
 
 | Группа блоков | Действия / токены | Что проверяется |
 |---|---|---|
@@ -245,19 +245,24 @@
 | `sm_*` (2) | Examine `cAcc` | Ед. `-ий`: `василия`/`василий`, неодуш. `литий`. |
 | `compound_*` (5) | Examine `cAcc` | Составные `name`-стемы, `Онегин/!`, фразы `дядю евгения`, `Евгения Онегина`, `красного`/`зелёного зверя`; уточнение по общему слову. |
 | `izuchit_*`, `remove_*`, `remove_reverse_*` | Search/Remove | `изучить столы` (`cAcc`); `вынуть гальку из сейфа` / `из сейфа гальку` (`cAcc`+`cGen`). |
-| `take_*` (5), `drop_*` | Take/Drop `cAcc` | `оловянного`, `рыб`, `немцев`, `литий`; `солдат` (отказ одуш.), `изделия`; `бросить шар`. |
-| `give_show_*`, `give_reverse_*`, `throwat_*` | Give/Show/ThrowAt | `крестьянину` / порядок `дать крестьянину шар` (`cDat`); шар (`cAcc` held). |
-| `insert_*`, `insert_reverse_*`, `search_*`, `search_cAcc_*`, `lookunder_*` | Insert/Search/LookUnder | `положить шар внутрь сейфа` / `внутрь сейфа шар` (`cGen`+held `cAcc`); `внутри сейфа`, `смотреть в сейф` (`cAcc`), `под сейфом` (`cIns`). |
+| `take_*` (5), `drop_*` | Take/Drop `cAcc` | `оловянного`, `рыб`, `немцев`, `литий`; `солдат` (отказ одуш.), `изделия`; `бросить шарик`. |
+| `give_show_*`, `give_reverse_*`, `throwat_*` | Give/Show/ThrowAt | `крестьянину` / порядок `дать крестьянину шарик` (`cDat`); шарик (`cAcc` held). |
+| `insert_*`, `insert_reverse_*`, `insert_cAcc_*`, `search_*`, `search_cAcc_*`, `lookunder_*` | Insert/Search/LookUnder | `положить шарик внутрь сейфа` / `внутрь сейфа шарик` (`cGen`); `положить камень в сейф` (`в`+`cAcc`); `внутри сейфа`, `смотреть в сейф` (`cAcc`), `под сейфом` (`cIns`). |
 | `touch_*`, `listen_*` | Touch/Listen | `до лития` (`cAcc`), `к василию` (`cDat`). |
-| `ask_*`, `ask_cAcc_*`, `askfor_*` | Ask/AskFor | `у крестьянина` (`cGen`, + обратный порядок); `крестьянина про/о …`, `расспросить` (`cAcc_creat`); отказ `у крестьянину`; `просить шар у крестьянина` (`cGen`). |
+| `ask_*`, `ask_cAcc_*`, `askfor_*` | Ask/AskFor | `у крестьянина` (`cGen`, + обратный порядок); `крестьянина про/о …`, `расспросить` (`cAcc_creat`); отказ `у крестьянину`; `просить шарик у крестьянина` (`cGen`). |
 | `lock_unlock_*` (2) | Lock/Unlock | `запереть сундук ключом` / `ключом сундук`; `отпереть ключом сундук` / `сундук ключом` (`cIns`+`cAcc`). |
 | `enter_exit_*` | Enter/Exit | `в клетку` (`cAcc`), `из клетки` (`cGen`). |
+| `sf_*`, `sn_*` | Examine/Take `cAcc` | SF: `стрелу`; SN: `озеро`. |
+| `sm_stone_*`, `sm_blueball_*` | Take/Remove, Examine | `casegen`/`ICVowel` (`камень` / `из сейфа`); `син/ий шар/` — `осмотреть синий` (`cAcc`). |
+| `pl_weeks_*`, `pl_houses_*`, `pl_words_*`, `pl_khinkali_*` | Examine `cAcc` | `недели` (`!`), `дома` (род. нуль), `слова` (`!`), несклон. `хинкали`. |
+| `fem_grammar_*` | Examine/Take `cAcc` | `мишка` (`male` + `fem_grammar`). |
+| `askfor_reject_*`, `show_reverse_*` | AskFor/Show | отказ `у крестьянину`; `показать крестьянину шарик` (`cDat`). |
 
 **Ask — вне области по замыслу (не тестируем, не планируем грамматику):** конструкция *«о/про» + тема + собеседник* **без** **`у`** перед кем спрашивают (например `спросить о жизни крестьянина`). В `RussiaG.h` для Ask есть только `cAcc_creat` + тема, `у` + `cGen_creat` + тема и *тема + `у` + `cGen_creat`*; строки «тема + кого без `у`» нет. Ввод даёт уточнение парсера («к кому?»), а не целевой разбор `LanguageRefers`. Фраза в русском двусмысленна; нормальные эквиваленты уже покрыты: `спросить у крестьянина о жизни`, `спросить о жизни у крестьянина`, `спросить крестьянина о жизни`.
 
-Пока **не** в наборе: полная матрица всех 52 парадигм `inflection` без зеркала в `lab`; `fem_grammar` / `casegen` / беглая гласная в род. мн.; ввод местоимений и числительных; дополнительные негативы по другим глаголам и падежам.
+Пока **не** в наборе: полная матрица всех **51** парадигмы `inflection` в `lab` (частичное зеркало в `parse_decl`: SF/SN, PL `недели`/`дома`/`слова`/`хинкали`, `casegen` камень, `fem_grammar` мишка, `син/ий шар/` через `осмотреть синий`); остальные ряды SM/SF/SN/PL из `inflection.inf`; беглая гласная в **род. мн.** (напр. *кошек*); ввод местоимений и числительных; дополнительные негативы по другим глаголам и падежам.
 
-Перечень **40** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`.
+Перечень **52** блока `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `insert_cAcc_in_safe_stone`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`.
 
 ---
 
@@ -268,13 +273,13 @@
 | Винительный (и другие падежи) внутри стандартных сообщений | частично | Команды из Take / Drop / Give выше. |
 | Мн. ч. винительный (animate m/f/n) | да | decl: `осм жителей/мышей/животных`, `взять …`. parse_decl: `осмотреть`/`взять рыб`, `немцев`; `солдат`/`солдатов`. |
 | Мн. ч. неодушевлённое (им. на осмотре, род. в описании) | частично | decl: `осм камни` (им.), `осм книги` → «старых книг», `осм окна` (род. мн. в тексте). |
-| `мета! форм` / `Decline` (печать) | да | infl (52 `*`): ряды `*_Req`, прил. 64–66, `!`/`!!`, animate/`anim_grammar` (`красзвер`, `оловсолд`), PL `prch`/`gender`. Пересборка транскрипта: вручную или скриптом (см. `README.md`). |
-| `син/ий!` vs SM -ий / прил. 66 | частично | infl: блок `синий_шар` ожидает `Син?` (известный конфликт номинатива); `голубшар` без `!` — эталон. |
-| `LanguageRefers` / `cAcc_noun` и др. | частично | `parse_decl` (40 блоков): см. таблицу «`parser_declension.test`»; токены cAcc/cGen/cDat/cIns; Ask (`cGen`/`cAcc_creat`), Lock, Enter/Exit, Insert reverse. decl/test/amb — точечно. Нет: полный паритет с `inflection`. |
+| `мета! форм` / `Decline` (печать) | да | infl (51 `*`): ряды `*_Req`, прил. 64–66, `!`/`!!`, animate/`anim_grammar` (`красзвер`, `оловсолд`), PL `prch`/`gender`. Пересборка транскрипта: вручную или скриптом (см. `README.md`). |
+| `син/ий` прил. 66 vs SM -ий / слот `!` | да | infl: `синий_шар` — `син/ий шар/` (нормальные формы); отдельный `син/ий!` убран (печать `Син?` — регрессия конфликта с сущ. -ий, см. AGENTS). parse_decl: `осмотреть синий`. |
+| `LanguageRefers` / `cAcc_noun` и др. | частично | `parse_decl` (52 блока): см. таблицу «`parser_declension.test`»; SF/SN/PL-зеркало, `casegen`, `fem_grammar`, Ask/Lock/Enter/Exit. Нет: полный паритет с `inflection`. |
 | `anim_grammar` | да | test: взятие солдатика; parse_decl: `осмотреть оловянного`, `взять оловянного`; infl: `оловсолд`. |
+| `fem_grammar` | частично | parse_decl: `мишку` (Examine/Take). |
 | `WHOM__TX` (*на котором* / *на которой*) | да | test: `тест2`, `осм`. |
 | `WHICH__TX` (*на которой* / *внутри которой*) | да | test: `тест2`, `положить яблоко на кровать`, `осм`, `взять яблоко`, `взять бочку`, `инв широк`. |
-| `fem_grammar` | нет | |
 | Беглая гласная (`ICVowel`, *клинок* / *крючок*) | нет | |
 | Формы игрока *себя* / *собой* / *себе* | частично | amb: `взять себя`. |
 | Вывод местоимений в косвенных падежах | частично | amb: `местоимения` (не проверяется разбор *ему*/*ними* как объектов в команде). |
@@ -304,8 +309,8 @@
 
 Приоритет — регрессии русской морфологии и парсера, затем мета и числительные.
 
-1. **Парсер падежей** — расширять `parser_declension` (сейчас 40 `*`; Ask/Lock/Enter/Exit, Insert reverse, `cAcc_creat` Ask уже в наборе). Дальше — объекты/ряды из `inflection` без зеркала, негативные разборы, `fem_grammar`/`casegen`.
-2. **`fem_grammar`**, **`casegen`**, беглая гласная в род. мн. — объекты вне таблиц `PL_Req` (например *кошек*); сейчас **нет**.
+1. **Парсер падежей** — расширять `parser_declension` (сейчас 52 `*`; частичное зеркало `inflection`, `casegen`, `fem_grammar`). Дальше — оставшиеся ряды `inflection`, род. мн. с беглой гласной, негативы.
+2. **`fem_grammar`**, **`casegen`**, беглая гласная в род. мн. — точечно в `parse_decl` (мишка, камень); полного покрытия нет (напр. *кошек*).
 3. **Местоимения на вводе** (*ему*, *ей*, *ними* как дополнение) — сейчас только вывод в `местоимения`.
 4. **Числительные** — ввод (`один`/`две`/`пять` + сущ.) и вывод (`PScore`/`PTurns`, списки).
 5. **Take n=1–3** — если нужны отдельные золотые строки (сейчас размазано по `test`/`amb`).

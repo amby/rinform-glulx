@@ -62,8 +62,8 @@ Object Strongbox "сейф/" lab with name 'сейф', has male container open;
 
 Object Pebble "гальк/а" Strongbox with name 'гальк' 'гальку', has female;
 
-! Для Give / Show / Insert (cDat, cGen, held cAcc).
-Object Marble "шар/" lab with name 'шар', has male;
+! Для Give / Show / Insert (cDat, cGen, held cAcc); отдельно от «синий шар».
+Object Marble "шарик/" lab with name 'шарик', has male;
 
 Object Peasant "крестьян/ин" lab
     with name 'крестьян' 'крестьянин', has male animate;
@@ -79,6 +79,34 @@ Object Locker "сундук/" lab
 ! Enter / Exit (cAcc + cGen).
 Object Cage "клетк/а" lab
     with name 'клетк' 'клетка', has female container open enterable;
+
+! Доп. ряды из inflection.inf (паритет parse_decl / COVERAGE §1).
+! casegen + беглая «е».
+Object Stone "кам/е/н/ь" lab
+    with name 'камн' 'камень',
+    casegen [ beg end csID;
+        return ICVowel (csID, beg, end, 'е', 0);
+    ],
+    has male;
+
+Object Arrow "стрел/а" lab with name 'стрел' 'стрела', has female;
+
+Object Lake "озер/о" lab with name 'озер' 'озеро', has neuter;
+
+! Без отдельного 'шар' в name — иначе «взять шарик» путается с синим шаром.
+Object BlueBall "син/ий шар/" lab with name 'син' 'синий', has male;
+
+Object WeeksDisc "недел/и!" lab with name 'недел' 'недели', has pluralname;
+
+Object Houses "дом/а" lab with name 'дом' 'дома', has pluralname;
+
+Object Words "слов/а!" lab with name 'слов' 'слова', has pluralname;
+
+Object Khinkali "хинкали" lab with name 'хинкали', has pluralname;
+
+! fem_grammar: м.р., склонение как SF (мишка).
+Object Teddy "мишк/а" lab
+    with name 'мишк' 'мишка', has male fem_grammar;
 
 !============================================================================
 Include "RussiaG";
