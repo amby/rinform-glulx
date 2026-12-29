@@ -58,10 +58,11 @@ python3 ./regtest.py _Tests/inflection.test --vital
 - [x] Уточнения (`ambiguity.test`)
 - [x] Отказы Take n=4–13 (`take_errors.test`)
 - [x] Печать падежных парадигм RusMCE (`inflection.test` — `мета! форм`, 51 блок)
-- [x] Парсер падежей — базовый набор (`parser_declension.test`, 52 блока; см. таблицу в `COVERAGE.md`)
+- [x] Парсер падежей — базовый набор (`parser_declension.test`, 66 блоков; см. таблицу в `COVERAGE.md`)
 - [x] Мн. ч. вин. и смешанные кейсы (`declension.test`)
 - [x] Сохранение/загрузка, версия (`system.test`)
 - [x] Счёт и извещения (`scoring.test`)
-- [ ] Парсер падежей — расширение (паритет с `inflection`, `fem_grammar`/`casegen`, см. `COVERAGE.md` §`parser_declension.test`)
+- [ ] Парсер падежей — полный паритет с `inflection` (см. §«Пока не в наборе» в `COVERAGE.md`)
 - [ ] Числительные
-- [ ] `fem_grammar`, `casegen`, местоимения в косвенных падежах на вводе
+- [x] `fem_grammar`, `casegen` в парсере — точечно (`parser_declension`: мишка, камень; не полный набор)
+- [ ] Местоимения в косвенных падежах на вводе

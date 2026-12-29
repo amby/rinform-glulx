@@ -45,7 +45,7 @@ Object TinSoldier "оловянн/ый солдатик/" lab
     with name 'оловянн' 'солдатик', has male anim_grammar;
 
 Object RedBeast "красн/ый звер/ь" lab
-    with name 'красн' 'звер', has male animate;
+    with name 'красн' 'звер' 'красзвер', has male animate;
 
 Object Uncle "дяд/я Евгени/й" lab
     with name 'дяд' 'евгени', has male animate;
@@ -65,7 +65,7 @@ Object Pebble "гальк/а" Strongbox with name 'гальк' 'гальку', h
 ! Для Give / Show / Insert (cDat, cGen, held cAcc); отдельно от «синий шар».
 Object Marble "шарик/" lab with name 'шарик', has male;
 
-Object Peasant "крестьян/ин" lab
+Object Peasant "крестьянин/" lab
     with name 'крестьян' 'крестьянин', has male animate;
 
 ! Lock / Unlock (cIns + cAcc).
@@ -107,6 +107,28 @@ Object Khinkali "хинкали" lab with name 'хинкали', has pluralname;
 ! fem_grammar: м.р., склонение как SF (мишка).
 Object Teddy "мишк/а" lab
     with name 'мишк' 'мишка', has male fem_grammar;
+
+! --- Доп. паритет с inflection.inf (§ COVERAGE: оставшиеся ряды) ---
+Object Snegir "снегир/ь" lab with name 'снегир', has male animate;
+Object Youth "юнош/а" lab with name 'юнош' 'юноша', has male;
+Object BigKnife "больш/ой нож/" lab
+    with name 'больш' 'нож', has male;
+! Без 'шар' в name — иначе «взять шарик» путается с красным шаром.
+Object RedBall "красн/ый шар/" lab
+    with name 'красн' 'красный' 'красшар', has male;
+Object Gavril "гаврил/о" lab with name 'гаврил', has male animate;
+Object Book "книг/а" lab with name 'книг' 'книга', has female;
+Object Night "ноч/ь" lab with name 'ноч' 'ночь', has female;
+Object RedHat "красн/ая шляп/а" lab
+    with name 'красн' 'шляп', has female;
+Object Casket "шкатулк/а" lab with name 'шкатул' 'шкатулка', has female;
+Object Field "пол/е" lab with name 'пол' 'поле', has neuter;
+Object Time "врем/я" lab with name 'врем' 'время', has neuter;
+Object Beasts "звер/и" lab with name 'звер' 'звери', has pluralname animate;
+Object Circles "круг/и" lab with name 'круг' 'круги', has pluralname;
+Object Leaves "листь/я!" lab with name 'лист' 'листья', has pluralname;
+Object Seas "мор/я" lab with name 'мор' 'моря', has pluralname;
+Object Stations "станци/и" lab with name 'станц' 'станции', has female pluralname;
 
 !============================================================================
 Include "RussiaG";
