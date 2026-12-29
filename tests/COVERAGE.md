@@ -6,7 +6,7 @@
 
 В колонке «Примечания» у покрытых действий перечислены **уникальные** команды из транскриптов. Закомментированные `>` не входят в список.
 
-Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 75 блоков `*`).
+Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 87 блоков `*`).
 
 ## Сводка
 
@@ -18,7 +18,7 @@
 | Отладочная `мета!` | Частично: `inflection.test` — `форм` (DeclineSub); остальные подкоманды — нет. |
 | Вопросы уточнения | Покрыто в `ambiguity.test` (номер, слово, вложенное объект+контейнер, местоимение+контейнер, осмотр). |
 | Падежные парадигмы (печать имён) | `inflection.test` — 51 объект, `мета! форм` / `DeclineSub` (все ряды `*_Req`, `!`/`!!`, `anim_grammar`, PL `prch`); прил. 66 — `син/ий шар/` (без слота `!`; см. AGENTS). Не проверяет разбор ввода (`LanguageRefers`). |
-| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (75 `*`): `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
+| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (87 `*`): зеркало всех **51** объектов `inflection.inf` (через игровые глаголы; см. §«`parser_declension.test`»). `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
 | Сообщения Take (отказы) | `take_errors.test` — `LanguageLM` ##Take n=4–13; n=1 — test/scoring; n=2–3 — в основном amb/decl. |
 | Числительные | Не покрыто. |
 | Качество сопоставления regtest | `LiteralCheck` — подстрочное совпадение; для парадигм лучше полные строки или `{count=1}` + уникальные фрагменты. |
@@ -243,7 +243,7 @@
 |---|---|---|
 | `pl_*` (6) | Examine `cAcc` | Мн. ч.: `солдат/ы!!`, `рыб/ы!!` (ж. одуш.), `издели/я!!`, `стол/ы`, `немц/ы!`; альт. окончание `солдатов`; отказ `столов`. |
 | `sm_*` (11+) | Examine/Take/Touch | `-ий`, `-а`, `-ь` (`снегирь`), `-й` (`иней`), `-о` (`батько`, `гаврило`), `-е` (`городище`), `prch` (`нож`). |
-| `compound_*` (8+) | Examine `cAcc` | Составные stems (`красзвер`, `красшар`, `красоблак`, `краскамн`), `Онегин/!`, фразы с зверями/дядей; уточнение по `красный` (зверь, шар, шляпа, облако, камни) и `зверей`. |
+| `compound_*` (10+) | Examine `cAcc` | Stems и уточнения: `красный`/`синий`/`большой` (+ `>1` в `*_disambig_resolve_*`); `красзвер`, `большшар`, `синоблак`, …; `зверей`. |
 | `izuchit_*`, `remove_*`, `remove_reverse_*` | Search/Remove | `изучить столы` (`cAcc`); `вынуть гальку из сейфа` / `из сейфа гальку` (`cAcc`+`cGen`). |
 | `take_*` (6), `drop_*` | Take/Drop `cAcc` | `оловянного`, `рыб`, `немцев`, `литий`, `юношу`, `нож`; отказ одуш. `снегиря`; `солдат`/`изделия`; `бросить шарик`. |
 | `give_show_*`, `give_reverse_*`, `throwat_*` | Give/Show/ThrowAt | `крестьянину` / порядок `дать крестьянину шарик` (`cDat`); шарик (`cAcc` held). |
@@ -260,9 +260,17 @@
 
 **Ask — вне области по замыслу (не тестируем, не планируем грамматику):** конструкция *«о/про» + тема + собеседник* **без** **`у`** перед кем спрашивают (например `спросить о жизни крестьянина`). В `RussiaG.h` для Ask есть только `cAcc_creat` + тема, `у` + `cGen_creat` + тема и *тема + `у` + `cGen_creat`*; строки «тема + кого без `у`» нет. Ввод даёт уточнение парсера («к кому?»), а не целевой разбор `LanguageRefers`. Фраза в русском двусмысленна; нормальные эквиваленты уже покрыты: `спросить у крестьянина о жизни`, `спросить о жизни у крестьянина`, `спросить крестьянина о жизни`.
 
-Пока **не** в наборе: полная матрица всех **51** парадигмы `inflection` в `lab` (остаются напр. `синее облако`, `горячее яблоко`, `большой шар`, шляпы `большая`/`синяя`, `синие камни`, `листья` уже есть, `Chest`/`сундук` как в infl., …); беглая гласная в **род. мн.** (напр. *кошек*); ввод местоимений и числительных; разрешение уточнений номером/словом в `parse_decl`.
+**Паритет с `inflection.inf`:** в `lab` есть объект на каждую парадигму из `inflection.inf` (в т.ч. `большой шар`, шляпы, яблоко, синее облако, `синие камни`; `Chest` → `Locker` «сундук/» + Lock; `BlueBall66` → `BlueBall` «син/ий шар/»). Не дублируется полный `мета! форм` по всем падежам — только разбор через глаголы.
 
-Перечень **75** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `insert_cAcc_in_safe_stone`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`, `sm_youth_a_stem_cAcc`, `sm_snegir_soft_animate_cAcc`, `sm_bigknife_prch_cAcc_touch`, `sf_book_cAcc_examine_izuchit`, `sf_night_soft_cAcc`, `sf_casket_cAcc_reject_ins`, `sn_field_time_cAcc`, `pl_beasts_disambig_acc_gen`, `pl_circles_leaves_seas_stations_cAcc`, `compound_red_shared_stem_disambig_cAcc`, `sm_gavril_o_animate_cAcc_listen`, `take_youth_snegir_knife_cAcc`, `sm_redball_compound_cAcc`, `examine_reject_ins_instrument`, `sm_iney_y_cAcc_examine_touch`, `sm_batko_o_inanimate_cAcc`, `sm_gorodische_e_cAcc`, `sf_earth_ya_cAcc`, `sf_session_ya_cAcc`, `sn_occupation_ie_cAcc`, `pl_crews_i_cAcc`, `sn_redcloud_compound_cAcc`, `pl_redstones_compound_cAcc`.
+Пока **не** в `parse_decl` / других наборах: **род. мн.** с беглой гласной на вводе (`осмотреть кошек` — см. ограничения ниже); полное покрытие всех падежных токенов на всех глаголах; уточнение **словом** после промпта (номер `1` — в `compound_*_disambig_resolve_*`); **местоимения** и **числительные** (отдельные наборы, см. README); мета/libext.
+
+**Ограничения, зафиксированные тестами (код библиотеки не менялся):**
+
+- `кошк/а` + `animate`: `осмотреть кошек` (род. мн.) → «Этого предмета здесь нет» — `PL_Req` не даёт «-ек» без `casegen`.
+- `взять кошку` → отказ одуш. («Кошке это вряд ли понравится») при `has animate`.
+- Общий stem «синий» / «красный» / «большой» после зеркала составных объектов требует **уточнения** (или выбора `>1` в блоках `*_disambig_resolve_*`).
+
+Перечень **87** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `insert_cAcc_in_safe_stone`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`, `sm_youth_a_stem_cAcc`, `sm_snegir_soft_animate_cAcc`, `sm_bigknife_prch_cAcc_touch`, `sf_book_cAcc_examine_izuchit`, `sf_night_soft_cAcc`, `sf_casket_cAcc_reject_ins`, `sn_field_time_cAcc`, `pl_beasts_disambig_acc_gen`, `pl_circles_leaves_seas_stations_cAcc`, `compound_red_shared_stem_disambig_cAcc`, `sm_gavril_o_animate_cAcc_listen`, `take_youth_snegir_knife_cAcc`, `sm_redball_compound_cAcc`, `examine_reject_ins_instrument`, `sm_iney_y_cAcc_examine_touch`, `sm_batko_o_inanimate_cAcc`, `sm_gorodische_e_cAcc`, `sf_earth_ya_cAcc`, `sf_session_ya_cAcc`, `sn_occupation_ie_cAcc`, `pl_crews_i_cAcc`, `sn_redcloud_compound_cAcc`, `pl_redstones_compound_cAcc`, `sm_bigball_compound_cAcc`, `sf_bighat_cAcc`, `sf_bluehat_cAcc`, `sn_hotapple_prch_cAcc`, `sn_bluecloud_compound_cAcc`, `pl_bluestones_compound_cAcc`, `compound_blue_shared_stem_disambig_cAcc`, `compound_big_shared_stem_disambig_cAcc`, `compound_red_disambig_resolve_cAcc`, `sf_cat_cAcc_reject_genpl`, `take_reject_cat_animate`, `sm_snegir_nom_lexeme_cAcc`.
 
 ---
 
@@ -275,13 +283,13 @@
 | Мн. ч. неодушевлённое (им. на осмотре, род. в описании) | частично | decl: `осм камни` (им.), `осм книги` → «старых книг», `осм окна` (род. мн. в тексте). |
 | `мета! форм` / `Decline` (печать) | да | infl (51 `*`): ряды `*_Req`, прил. 64–66, `!`/`!!`, animate/`anim_grammar` (`красзвер`, `оловсолд`), PL `prch`/`gender`. Пересборка транскрипта: вручную или скриптом (см. `README.md`). |
 | `син/ий` прил. 66 vs SM -ий / слот `!` | да | infl: `синий_шар` — `син/ий шар/` (нормальные формы); отдельный `син/ий!` убран (печать `Син?` — регрессия конфликта с сущ. -ий, см. AGENTS). parse_decl: `осмотреть синий`. |
-| `LanguageRefers` / `cAcc_noun` и др. | частично | `parse_decl` (75 блоков): см. таблицу «`parser_declension.test`»; расширенное SF/SN/PL/SM-зеркало, `casegen`, `fem_grammar`, Ask/Lock/Enter/Exit; негатив твор. на Examine. Нет: полный паритет с `inflection`. |
+| `LanguageRefers` / `cAcc_noun` и др. | да | `parse_decl` (87 блоков): все парадигмы `inflection.inf` через глаголы; `casegen` (камень), `fem_grammar`, Ask/Lock/Enter/Exit; уточнения и негативы. Исключения: род. мн. «кошек», не все падежи×глаголы. |
 | Творительный на вводе где грамматика ждёт вин./им. | частично | parse_decl: `осмотреть шкатулкой`/`ножом` (Examine `cAcc`/`cNom`, не `cIns`). |
 | `anim_grammar` | да | test: взятие солдатика; parse_decl: `осмотреть оловянного`, `взять оловянного`; infl: `оловсолд`. |
 | `fem_grammar` | частично | parse_decl: `мишку` (Examine/Take). |
 | `WHOM__TX` (*на котором* / *на которой*) | да | test: `тест2`, `осм`. |
 | `WHICH__TX` (*на которой* / *внутри которой*) | да | test: `тест2`, `положить яблоко на кровать`, `осм`, `взять яблоко`, `взять бочку`, `инв широк`. |
-| Беглая гласная (`ICVowel`, *клинок* / *крючок*) | нет | |
+| Беглая гласная (`ICVowel`, *клинок* / *крючок*) | частично | infl + parse_decl: `камень` (`casegen`); `кошек` на вводе — нет (`sf_cat_cAcc_reject_genpl`). |
 | Формы игрока *себя* / *собой* / *себе* | частично | amb: `взять себя`. |
 | Вывод местоимений в косвенных падежах | частично | amb: `местоимения` (не проверяется разбор *ему*/*ними* как объектов в команде). |
 | Ввод местоимений в косвенных падежах (*ему*, *ей*, *ними*) | нет | |
@@ -310,13 +318,12 @@
 
 Приоритет — регрессии русской морфологии и парсера, затем мета и числительные.
 
-1. **Парсер падежей** — расширять `parser_declension` (сейчас 75 `*`; частичное зеркало `inflection`, `casegen`, `fem_grammar`). Дальше — оставшиеся ряды `inflection`, род. мн. с беглой гласной, негативы.
-2. **`fem_grammar`**, **`casegen`**, беглая гласная в род. мн. — точечно в `parse_decl` (мишка, камень); полного покрытия нет (напр. *кошек*).
-3. **Местоимения на вводе** (*ему*, *ей*, *ними* как дополнение) — сейчас только вывод в `местоимения`.
-4. **Числительные** — ввод (`один`/`две`/`пять` + сущ.) и вывод (`PScore`/`PTurns`, списки).
-5. **Take n=1–3** — если нужны отдельные золотые строки (сейчас размазано по `test`/`amb`).
-6. **Ask/AskFor** — дополнительные негативы и темы/NPC-ответы (базовый `у`+`cGen` / `cAcc_creat` уже в `parse_decl`); не включать `о`+тема+кого без `у` (вне области, см. § `parser_declension.test`).
-7. **Сессионные мета** — `ScriptOn`/`ScriptOff`, `CommandsOn`/`CommandsRead` (сложно); `Quit`/`Restart` — только если появится приёмлемый для regtest способ (сейчас закомментировано).
-8. **Усиление regtest** — для `inflection.test` перейти на проверку полных строк парадигм (не подстроки `В.п.: Солдат` внутри `Солдаты`).
-9. **Отладочная `мета!`** — по желанию: `Showobj`, `Scope`, …
-10. **Расширения `libext/`** — `SmartCantGo`, справка — по отдельному решению.
+1. **Местоимения на вводе** (*ему*, *ей*, *ними* как дополнение) — сейчас только вывод в `местоимения`.
+2. **Числительные** — ввод (`один`/`две`/`пять` + сущ.) и вывод (`PScore`/`PTurns`, списки).
+3. **Парсер падежей** — углубление: род. мн. + `casegen` (напр. *кошек*), больше негативов по глаголам, уточнение словом.
+4. **Take n=1–3** — если нужны отдельные золотые строки (сейчас размазано по `test`/`amb`).
+5. **Ask/AskFor** — дополнительные негативы и темы/NPC-ответы (базовый `у`+`cGen` / `cAcc_creat` уже в `parse_decl`); не включать `о`+тема+кого без `у` (вне области, см. § `parser_declension.test`).
+6. **Сессионные мета** — `ScriptOn`/`ScriptOff`, `CommandsOn`/`CommandsRead` (сложно); `Quit`/`Restart` — только если появится приёмлемый для regtest способ (сейчас закомментировано).
+7. **Усиление regtest** — для `inflection.test` перейти на проверку полных строк парадигм (не подстроки `В.п.: Солдат` внутри `Солдаты`).
+8. **Отладочная `мета!`** — по желанию: `Showobj`, `Scope`, …
+9. **Расширения `libext/`** — `SmartCantGo`, справка — по отдельному решению.

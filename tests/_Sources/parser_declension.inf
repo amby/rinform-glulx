@@ -109,7 +109,7 @@ Object Teddy "мишк/а" lab
     with name 'мишк' 'мишка', has male fem_grammar;
 
 ! --- Доп. паритет с inflection.inf (§ COVERAGE: оставшиеся ряды) ---
-Object Snegir "снегир/ь" lab with name 'снегир', has male animate;
+Object Snegir "снегир/ь" lab with name 'снегир' 'снегирь', has male animate;
 Object Youth "юнош/а" lab with name 'юнош' 'юноша', has male;
 Object BigKnife "больш/ой нож/" lab
     with name 'больш' 'нож', has male;
@@ -142,6 +142,25 @@ Object RedCloud "красн/ое облак/о" lab
 Object Crews "экипаж/и" lab with name 'экипаж' 'экипажи', has pluralname;
 Object RedStones "красн/ые камн/и" lab
     with name 'красн' 'камн' 'краскамн', has pluralname;
+
+! --- Полный паритет с inflection.inf (оставшиеся объекты) ---
+Object BigBall "больш/ой шар/" lab
+    with name 'больш' 'большшар', has male;
+Object BigHat "больш/ая шляп/а" lab
+    with name 'больш' 'шляп' 'большшляп', has female;
+Object BlueHat "син/яя шляп/а" lab
+    with name 'син' 'шляп' 'синшляп', has female;
+Object HotApple "горяч/ее яблок/о" lab
+    with name 'горяч' 'яблок' 'горчяблок', has neuter;
+Object BlueCloud "син/ее облак/о" lab
+    with name 'син' 'облак' 'синоблак', has neuter;
+Object BlueStones "син/ие камн/и" lab
+    with name 'син' 'камн' 'синкамн', has pluralname;
+! infl Chest «сундук/» — см. Locker (тот же «сундук/», плюс Lock).
+
+! Кошка (SF -ка): род. мн. «кошек» — вне стандартных PL_Req без casegen.
+Object Cat "кошк/а" lab
+    with name 'кошк' 'кошка' 'кошку', has female animate;
 
 !============================================================================
 Include "RussiaG";
