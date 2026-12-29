@@ -6,7 +6,7 @@
 
 В колонке «Примечания» у покрытых действий перечислены **уникальные** команды из транскриптов. Закомментированные `>` не входят в список.
 
-Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 66 блоков `*`).
+Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 75 блоков `*`).
 
 ## Сводка
 
@@ -18,7 +18,7 @@
 | Отладочная `мета!` | Частично: `inflection.test` — `форм` (DeclineSub); остальные подкоманды — нет. |
 | Вопросы уточнения | Покрыто в `ambiguity.test` (номер, слово, вложенное объект+контейнер, местоимение+контейнер, осмотр). |
 | Падежные парадигмы (печать имён) | `inflection.test` — 51 объект, `мета! форм` / `DeclineSub` (все ряды `*_Req`, `!`/`!!`, `anim_grammar`, PL `prch`); прил. 66 — `син/ий шар/` (без слота `!`; см. AGENTS). Не проверяет разбор ввода (`LanguageRefers`). |
-| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (66 `*`): `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
+| Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (75 `*`): `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
 | Сообщения Take (отказы) | `take_errors.test` — `LanguageLM` ##Take n=4–13; n=1 — test/scoring; n=2–3 — в основном amb/decl. |
 | Числительные | Не покрыто. |
 | Качество сопоставления regtest | `LiteralCheck` — подстрочное совпадение; для парадигм лучше полные строки или `{count=1}` + уникальные фрагменты. |
@@ -242,8 +242,8 @@
 | Группа блоков | Действия / токены | Что проверяется |
 |---|---|---|
 | `pl_*` (6) | Examine `cAcc` | Мн. ч.: `солдат/ы!!`, `рыб/ы!!` (ж. одуш.), `издели/я!!`, `стол/ы`, `немц/ы!`; альт. окончание `солдатов`; отказ `столов`. |
-| `sm_*` (8+) | Examine/Take/Touch | Ед. `-ий` (`василий`/`литий`), `-а` (`юноша`), мягкий знак (`снегирь`), `-о` одуш. (`гаврило`), `prch` (`нож`); stem `красшар`. |
-| `compound_*` (7+) | Examine `cAcc` | Составные `name`-стемы: `осмотреть красзвер` (не голый `красный` — уточнение с шаром/шляпой), `красшар`, `Онегин/!`, фразы `дядю евгения`, `Евгения Онегина`, `красного`/`зелёного зверя`; уточнение «зверь»/«красный»/«зверей». |
+| `sm_*` (11+) | Examine/Take/Touch | `-ий`, `-а`, `-ь` (`снегирь`), `-й` (`иней`), `-о` (`батько`, `гаврило`), `-е` (`городище`), `prch` (`нож`). |
+| `compound_*` (8+) | Examine `cAcc` | Составные stems (`красзвер`, `красшар`, `красоблак`, `краскамн`), `Онегин/!`, фразы с зверями/дядей; уточнение по `красный` (зверь, шар, шляпа, облако, камни) и `зверей`. |
 | `izuchit_*`, `remove_*`, `remove_reverse_*` | Search/Remove | `изучить столы` (`cAcc`); `вынуть гальку из сейфа` / `из сейфа гальку` (`cAcc`+`cGen`). |
 | `take_*` (6), `drop_*` | Take/Drop `cAcc` | `оловянного`, `рыб`, `немцев`, `литий`, `юношу`, `нож`; отказ одуш. `снегиря`; `солдат`/`изделия`; `бросить шарик`. |
 | `give_show_*`, `give_reverse_*`, `throwat_*` | Give/Show/ThrowAt | `крестьянину` / порядок `дать крестьянину шарик` (`cDat`); шарик (`cAcc` held). |
@@ -252,17 +252,17 @@
 | `ask_*`, `ask_cAcc_*`, `askfor_*` | Ask/AskFor | `у крестьянина` (`cGen`, + обратный порядок); `крестьянина про/о …`, `расспросить` (`cAcc_creat`); отказ `у крестьянину`; `просить шарик у крестьянина` (`cGen`). |
 | `lock_unlock_*` (2) | Lock/Unlock | `запереть сундук ключом` / `ключом сундук`; `отпереть ключом сундук` / `сундук ключом` (`cIns`+`cAcc`). |
 | `enter_exit_*` | Enter/Exit | `в клетку` (`cAcc`), `из клетки` (`cGen`). |
-| `sf_*`, `sn_*`, `examine_reject_*` | Examine/Search `cAcc` | SF: `стрела`, `книга`, `ночь`, `шкатулка` (им. `шкатулка`); SN: `озеро`, `поле`, `время`. Негатив: `осмотреть` + **твор.** (`шкатулкой`, `ножом`) — `cAcc`/`cNom` только, «Этого предмета здесь нет». |
+| `sf_*`, `sn_*`, `examine_reject_*` | Examine/Search `cAcc` | SF: `стрела`, `книга`, `ночь`, `шкатулка`, `земля`, `сессия`/`сессию`; SN: `озеро`, `поле`, `время`, `занятие`, `красное облако`. Негатив: твор. на Examine (`шкатулкой`, `ножом`); род. на `-й` (`инея`). |
 | `sm_stone_*`, `sm_blueball_*` | Take/Remove, Examine | `casegen`/`ICVowel` (`камень` / `из сейфа`); `син/ий шар/` — `осмотреть синий` (`cAcc`). |
-| `pl_*` (доп.) | Examine `cAcc` | `недели`, `дома`, `слова`, `хинкали`; `круги`, `листья` (`!`), `моря`, `станции`; `зверей` (уточнение с составными зверями). |
+| `pl_*` (доп.) | Examine `cAcc` | `недели`, `дома`, `слова`, `хинкали`; `круги`, `листья`, `моря`, `станции`, `экипажи`; PL+прил. `красные камни`; `зверей` (уточнение). |
 | `fem_grammar_*` | Examine/Take `cAcc` | `мишка` (`male` + `fem_grammar`). |
 | `askfor_reject_*`, `show_reverse_*` | AskFor/Show | отказ `у крестьянину`; `показать крестьянину шарик` (`cDat`). |
 
 **Ask — вне области по замыслу (не тестируем, не планируем грамматику):** конструкция *«о/про» + тема + собеседник* **без** **`у`** перед кем спрашивают (например `спросить о жизни крестьянина`). В `RussiaG.h` для Ask есть только `cAcc_creat` + тема, `у` + `cGen_creat` + тема и *тема + `у` + `cGen_creat`*; строки «тема + кого без `у`» нет. Ввод даёт уточнение парсера («к кому?»), а не целевой разбор `LanguageRefers`. Фраза в русском двусмысленна; нормальные эквиваленты уже покрыты: `спросить у крестьянина о жизни`, `спросить о жизни у крестьянина`, `спросить крестьянина о жизни`.
 
-Пока **не** в наборе: полная матрица всех **51** парадигмы `inflection` в `lab` (остаются напр. `иней`, `батько`, `земля`, `сессия`, составные облака/шляпы SN/SF, `красные камни`, `экипажи`, …); беглая гласная в **род. мн.** (напр. *кошек*); ввод местоимений и числительных; разрешение уточнений номером/словом в `parse_decl`.
+Пока **не** в наборе: полная матрица всех **51** парадигмы `inflection` в `lab` (остаются напр. `синее облако`, `горячее яблоко`, `большой шар`, шляпы `большая`/`синяя`, `синие камни`, `листья` уже есть, `Chest`/`сундук` как в infl., …); беглая гласная в **род. мн.** (напр. *кошек*); ввод местоимений и числительных; разрешение уточнений номером/словом в `parse_decl`.
 
-Перечень **66** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `insert_cAcc_in_safe_stone`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`, `sm_youth_a_stem_cAcc`, `sm_snegir_soft_animate_cAcc`, `sm_bigknife_prch_cAcc_touch`, `sf_book_cAcc_examine_izuchit`, `sf_night_soft_cAcc`, `sf_casket_cAcc_reject_ins`, `sn_field_time_cAcc`, `pl_beasts_disambig_acc_gen`, `pl_circles_leaves_seas_stations_cAcc`, `compound_red_shared_stem_disambig_cAcc`, `sm_gavril_o_animate_cAcc_listen`, `take_youth_snegir_knife_cAcc`, `sm_redball_compound_cAcc`, `examine_reject_ins_instrument`.
+Перечень **75** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `insert_cAcc_in_safe_stone`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`, `sm_youth_a_stem_cAcc`, `sm_snegir_soft_animate_cAcc`, `sm_bigknife_prch_cAcc_touch`, `sf_book_cAcc_examine_izuchit`, `sf_night_soft_cAcc`, `sf_casket_cAcc_reject_ins`, `sn_field_time_cAcc`, `pl_beasts_disambig_acc_gen`, `pl_circles_leaves_seas_stations_cAcc`, `compound_red_shared_stem_disambig_cAcc`, `sm_gavril_o_animate_cAcc_listen`, `take_youth_snegir_knife_cAcc`, `sm_redball_compound_cAcc`, `examine_reject_ins_instrument`, `sm_iney_y_cAcc_examine_touch`, `sm_batko_o_inanimate_cAcc`, `sm_gorodische_e_cAcc`, `sf_earth_ya_cAcc`, `sf_session_ya_cAcc`, `sn_occupation_ie_cAcc`, `pl_crews_i_cAcc`, `sn_redcloud_compound_cAcc`, `pl_redstones_compound_cAcc`.
 
 ---
 
@@ -275,7 +275,7 @@
 | Мн. ч. неодушевлённое (им. на осмотре, род. в описании) | частично | decl: `осм камни` (им.), `осм книги` → «старых книг», `осм окна` (род. мн. в тексте). |
 | `мета! форм` / `Decline` (печать) | да | infl (51 `*`): ряды `*_Req`, прил. 64–66, `!`/`!!`, animate/`anim_grammar` (`красзвер`, `оловсолд`), PL `prch`/`gender`. Пересборка транскрипта: вручную или скриптом (см. `README.md`). |
 | `син/ий` прил. 66 vs SM -ий / слот `!` | да | infl: `синий_шар` — `син/ий шар/` (нормальные формы); отдельный `син/ий!` убран (печать `Син?` — регрессия конфликта с сущ. -ий, см. AGENTS). parse_decl: `осмотреть синий`. |
-| `LanguageRefers` / `cAcc_noun` и др. | частично | `parse_decl` (66 блоков): см. таблицу «`parser_declension.test`»; расширенное SF/SN/PL/SM-зеркало, `casegen`, `fem_grammar`, Ask/Lock/Enter/Exit; негатив твор. на Examine. Нет: полный паритет с `inflection`. |
+| `LanguageRefers` / `cAcc_noun` и др. | частично | `parse_decl` (75 блоков): см. таблицу «`parser_declension.test`»; расширенное SF/SN/PL/SM-зеркало, `casegen`, `fem_grammar`, Ask/Lock/Enter/Exit; негатив твор. на Examine. Нет: полный паритет с `inflection`. |
 | Творительный на вводе где грамматика ждёт вин./им. | частично | parse_decl: `осмотреть шкатулкой`/`ножом` (Examine `cAcc`/`cNom`, не `cIns`). |
 | `anim_grammar` | да | test: взятие солдатика; parse_decl: `осмотреть оловянного`, `взять оловянного`; infl: `оловсолд`. |
 | `fem_grammar` | частично | parse_decl: `мишку` (Examine/Take). |
@@ -310,7 +310,7 @@
 
 Приоритет — регрессии русской морфологии и парсера, затем мета и числительные.
 
-1. **Парсер падежей** — расширять `parser_declension` (сейчас 66 `*`; частичное зеркало `inflection`, `casegen`, `fem_grammar`). Дальше — оставшиеся ряды `inflection`, род. мн. с беглой гласной, негативы.
+1. **Парсер падежей** — расширять `parser_declension` (сейчас 75 `*`; частичное зеркало `inflection`, `casegen`, `fem_grammar`). Дальше — оставшиеся ряды `inflection`, род. мн. с беглой гласной, негативы.
 2. **`fem_grammar`**, **`casegen`**, беглая гласная в род. мн. — точечно в `parse_decl` (мишка, камень); полного покрытия нет (напр. *кошек*).
 3. **Местоимения на вводе** (*ему*, *ей*, *ними* как дополнение) — сейчас только вывод в `местоимения`.
 4. **Числительные** — ввод (`один`/`две`/`пять` + сущ.) и вывод (`PScore`/`PTurns`, списки).

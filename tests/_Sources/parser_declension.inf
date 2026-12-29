@@ -130,5 +130,18 @@ Object Leaves "листь/я!" lab with name 'лист' 'листья', has plur
 Object Seas "мор/я" lab with name 'мор' 'моря', has pluralname;
 Object Stations "станци/и" lab with name 'станц' 'станции', has female pluralname;
 
+! --- Следующий зеркальный ряд inflection.inf ---
+Object Iney "ине/й" lab with name 'иней', has male;
+Object Batko "батьк/о" lab with name 'батько', has male;
+Object Gorodische "городищ/е" lab with name 'городищ', has male;
+Object Earth "земл/я" lab with name 'земл' 'земля', has female;
+Object Session "сесси/я" lab with name 'сесс' 'сессия' 'сессию', has female;
+Object Occupation "заняти/е" lab with name 'занят' 'занятие', has neuter;
+Object RedCloud "красн/ое облак/о" lab
+    with name 'красн' 'облак' 'красоблак', has neuter;
+Object Crews "экипаж/и" lab with name 'экипаж' 'экипажи', has pluralname;
+Object RedStones "красн/ые камн/и" lab
+    with name 'красн' 'камн' 'краскамн', has pluralname;
+
 !============================================================================
 Include "RussiaG";

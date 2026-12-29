@@ -58,7 +58,7 @@ python3 ./regtest.py _Tests/inflection.test --vital
 - [x] Уточнения (`ambiguity.test`)
 - [x] Отказы Take n=4–13 (`take_errors.test`)
 - [x] Печать падежных парадигм RusMCE (`inflection.test` — `мета! форм`, 51 блок)
-- [x] Парсер падежей — базовый набор (`parser_declension.test`, 66 блоков; см. таблицу в `COVERAGE.md`)
+- [x] Парсер падежей — базовый набор (`parser_declension.test`, 75 блоков; см. таблицу в `COVERAGE.md`)
 - [x] Мн. ч. вин. и смешанные кейсы (`declension.test`)
 - [x] Сохранение/загрузка, версия (`system.test`)
 - [x] Счёт и извещения (`scoring.test`)
