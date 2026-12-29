@@ -1,0 +1,38 @@
+** game: session_meta.ulx
+** interpreter: dglulxe -u
+
+* script_off_when_off
+
+>скрипт выкл
+Режим транскрипта уже выключен.
+
+* script_on_and_off
+
+>скрипт вкл
+>{fileref_prompt} session_transcript.txt
+Включение транскрипта:
+
+>скрипт выкл
+Выключение транскрипта.
+
+>скрипт выкл
+Режим транскрипта уже выключен.
+
+* commands_record_and_replay
+
+>запись выкл
+[Запись команд уже выключена.]
+
+>запись вкл
+>{fileref_prompt} session_commands.cmd
+[Запись команд включена.]
+
+>восток
+Зал B
+
+>запись выкл
+[Запись команд выключена.]
+
+>воспр
+>{fileref_prompt} session_commands.cmd
+[Воспроизведение записи.]

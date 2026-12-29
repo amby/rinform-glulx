@@ -6,7 +6,7 @@
 
 В колонке «Примечания» у покрытых действий перечислены **уникальные** команды из транскриптов. Закомментированные `>` не входят в список.
 
-Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: десять наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 87 блоков `*`).
+Последняя сверка с набором тестов: 2026-12-29 (`test.sh`: шестнадцать наборов; `inflection.test` — 51 блок `*`; `parser_declension.test` — 87 блоков `*`).
 
 ## Сводка
 
@@ -14,13 +14,13 @@
 |---|---|
 | Игровые глаголы в `RussiaG.h` | В основном покрыты в `test.test` и `walking.test`. |
 | Повседневные мета-команды (`имена`, `счёт`, `опис`, `проверка`, `места`, `предметы`, извещения о счёте) | Покрыто (`test`, `scoring`). |
-| Сессионные мета-команды (выход, рестарт, сохранение, загрузка, транскрипт, запись) | Частично: `system.test` — версия, сохранение, загрузка; выход/рестарт/транскрипт по-прежнему не покрыты. |
-| Отладочная `мета!` | Частично: `inflection.test` — `форм` (DeclineSub); остальные подкоманды — нет. |
+| Сессионные мета-команды (выход, рестарт, сохранение, загрузка, транскрипт, запись) | Частично: `system.test` — версия, сохранение, загрузка; `session_meta.test` — ScriptOn/Off, CommandsOn/Off, начало CommandsRead; выход/рестарт закомментированы в `test`/`meta`. |
+| Отладочная `мета!` | Частично: `inflection.test` — `форм`; `meta_debug.test` — трассировка, обл, объект, акт/вызов/таймер/измен, неслуч, иерарх (без `XPurloin`, `XAbstract`, `Goto`, `Showverb`, `Glklist`, `NoMeta`). |
 | Вопросы уточнения | Покрыто в `ambiguity.test` (номер, слово, вложенное объект+контейнер, местоимение+контейнер, осмотр). |
 | Падежные парадигмы (печать имён) | `inflection.test` — 51 объект, `мета! форм` / `DeclineSub` (все ряды `*_Req`, `!`/`!!`, `anim_grammar`, PL `prch`); прил. 66 — `син/ий шар/` (без слота `!`; см. AGENTS). Не проверяет разбор ввода (`LanguageRefers`). |
 | Падежные парадигмы (парсер / игровой текст) | `parser_declension.test` (87 `*`): зеркало всех **51** объектов `inflection.inf` (через игровые глаголы; см. §«`parser_declension.test`»). `LanguageRefers` через Examine/Search/Take/Remove/Insert/Drop/Give/Show/Touch/Listen/ThrowAt/Ask/AskFor/Lock/Unlock/Enter/Exit; токены cAcc/cGen/cDat/cIns; объекты как в `inflection.inf` (`!!`/`!`, `anim_grammar`, составные имена, уточнение) + `сейф`/`ключ`/`сундук`/`клетка`; см. таблицу ниже. `declension.test` — мн. ч. вин.; `test`/`amb` — точечно. |
 | Сообщения Take (отказы) | `take_errors.test` — `LanguageLM` ##Take n=4–13; n=1 — test/scoring; n=2–3 — в основном amb/decl. |
-| Числительные | Не покрыто. |
+| Числительные | Частично: `numerals.test` — `PScore`/`PTurns`, `NEnd`, `мета! трасс 5`; ввод «два + сущ.» в Take — нет (негатив в транскрипте). |
 | Качество сопоставления regtest | `LiteralCheck` — подстрочное совпадение; для парадигм лучше полные строки или `{count=1}` + уникальные фрагменты. |
 
 ## Как обновлять
@@ -43,7 +43,7 @@
 | нет | Активного теста нет. |
 | закомментировано | Есть в файле `.test`, но закомментировано. |
 
-Файлы: `test` = `_Tests/test.test`, `walk` = `_Tests/walking.test`, `amb` = `_Tests/ambiguity.test`, `meta` = `_Tests/basic_meta_verbs.test`, `decl` = `_Tests/declension.test`, `infl` = `_Tests/inflection.test`, `parse_decl` = `_Tests/parser_declension.test`, `score` = `_Tests/scoring.test`, `system` = `_Tests/system.test`, `take_err` = `_Tests/take_errors.test`.
+Файлы: `test` = `_Tests/test.test`, `walk` = `_Tests/walking.test`, `amb` = `_Tests/ambiguity.test`, `meta` = `_Tests/basic_meta_verbs.test`, `decl` = `_Tests/declension.test`, `infl` = `_Tests/inflection.test`, `parse_decl` = `_Tests/parser_declension.test`, `score` = `_Tests/scoring.test`, `system` = `_Tests/system.test`, `take_err` = `_Tests/take_errors.test`, `pron` = `_Tests/pronouns_parser.test`, `num` = `_Tests/numerals.test`, `sess` = `_Tests/session_meta.test`, `dbg` = `_Tests/meta_debug.test`, `cantgo` = `_Tests/smart_cantgo.test`, `help` = `_Tests/help_routines.test`.
 
 ---
 
@@ -67,11 +67,11 @@
 | Restart | закомментировано | test | В файлах закомментированы `заново`, `перезапуск`, `рестарт`. Активная `начало` в test ожидается как «Этот глагол непонятен» и Restart не вызывает. |
 | Restore | да | system | `загрузить` + `{fileref_prompt}`; после загрузки комната проверяется через `осмотреться`. |
 | Save | да | system | `сохранить` + `{fileref_prompt}`; «Игра сохранена.». |
-| ScriptOn | нет | | |
-| ScriptOff | нет | | |
-| CommandsOn | нет | | |
-| CommandsOff | нет | | |
-| CommandsRead | нет | | |
+| ScriptOn | да | sess | `скрипт вкл` + `{fileref_prompt}`; «Включение транскрипта:». |
+| ScriptOff | да | sess | `скрипт выкл`, `остотчет!`; повтор — «уже выключен». |
+| CommandsOn | да | sess | `запись вкл` + `{fileref_prompt}`; «[Запись команд включена.]». |
+| CommandsOff | да | sess | `запись выкл`; повтор — «уже выключена». |
+| CommandsRead | частично | sess | `воспр` + `{fileref_prompt}` → «[Воспроизведение записи.]»; воспроизведение следующих строк из файла под `regtest.py`/`dglulxe -u` не завершается (интерактивный прогон воспроизводит записанные команды). |
 
 ## Отладочные мета-команды (`#ifdef DEBUG`)
 
@@ -80,21 +80,21 @@
 | Действие | Статус | Где | Примечания |
 |---|---|---|---|
 | Decline (`мета! форм`) | да | infl | 51 парадигма в `inflection.test`. |
-| TraceOn / TraceOff / TraceLevel | нет | | |
-| ActionsOn / ActionsOff | нет | | |
-| RoutinesOn / RoutinesOff | нет | | |
-| TimersOn / TimersOff | нет | | |
-| ChangesOn / ChangesOff | нет | | |
-| Predictable | нет | | |
+| TraceOn / TraceOff / TraceLevel | да | dbg | `мета! трасс вкл`/`выкл`, `мета! трасс 2` / `5` (число). Сообщения трассировки парсера — на английском. |
+| ActionsOn / ActionsOff | частично | dbg | `мета! акт выкл` → «[Action listing off.]»; `вкл` не проверялось. |
+| RoutinesOn / RoutinesOff | частично | dbg | `мета! вызов выкл` → «[Message listing off.]». |
+| TimersOn / TimersOff | частично | dbg | `мета! таймер выкл` → «[Timers listing off.]». |
+| ChangesOn / ChangesOff | частично | dbg | `мета! измен выкл` → «[Changes listing off.]». |
+| Predictable | да | dbg | `мета! неслуч`. |
 | XPurloin | нет | | |
 | XAbstract | нет | | |
-| XTree | нет | | |
-| Goto / Gonear | нет | | |
-| Scope | нет | | |
+| XTree | частично | dbg | `мета! иерарх` (корень дерева; без `noun`). |
+| Goto / Gonear | нет | | `мета! тп к камень` — пустой вывод в полигоне, не в транскрипте. |
+| Scope | да | dbg | `мета! обл`. |
 | Showverb | нет | | |
-| Showobj | нет | | |
+| Showobj | да | dbg | `мета! объект камень`. |
 | Glklist | нет | | |
-| NoMeta | нет | | |
+| NoMeta | нет | | Сборка с `-D`; `NoMeta` только без DEBUG. |
 
 `basic_meta_verbs.test`: `тест`, `тест2` (пользовательские глаголы, не из библиотеки).
 
@@ -262,13 +262,14 @@
 
 **Паритет с `inflection.inf`:** в `lab` есть объект на каждую парадигму из `inflection.inf` (в т.ч. `большой шар`, шляпы, яблоко, синее облако, `синие камни`; `Chest` → `Locker` «сундук/» + Lock; `BlueBall66` → `BlueBall` «син/ий шар/»). Не дублируется полный `мета! форм` по всем падежам — только разбор через глаголы.
 
-Пока **не** в `parse_decl` / других наборах: **род. мн.** с беглой гласной на вводе (`осмотреть кошек` — см. ограничения ниже); полное покрытие всех падежных токенов на всех глаголах; уточнение **словом** после промпта (номер `1` — в `compound_*_disambig_resolve_*`); **местоимения** и **числительные** (отдельные наборы, см. README); мета/libext.
+Пока **не** в `parse_decl` / других наборах: **род. мн.** с беглой гласной на вводе (`осмотреть кошек` — см. ограничения ниже); полное покрытие всех падежных токенов на всех глаголах; уточнение **словом** после промпта (номер `1` — в `compound_*_disambig_resolve_*`); полный `CommandsRead` под regtest; часть отладочных `мета!` (`XPurloin`, `Showverb`, …); Quit/Restart.
 
 **Ограничения, зафиксированные тестами (код библиотеки не менялся):**
 
 - `кошк/а` + `animate`: `осмотреть кошек` (род. мн.) → «Этого предмета здесь нет» — `PL_Req` не даёт «-ек» без `casegen`.
 - `взять кошку` → отказ одуш. («Кошке это вряд ли понравится») при `has animate`.
 - Общий stem «синий» / «красный» / «большой» после зеркала составных объектов требует **уточнения** (или выбора `>1` в блоках `*_disambig_resolve_*`).
+- Give в обратном порядке с местоимением: `дать ему шарик` → «Действие применимо только к одушевлённым объектам.» при том, что `дать шарик ему` разбирается (`pronouns_parser.test`).
 
 Перечень **87** блоков `*` (имена в `.test`): `pl_soldiers_acc_gen_cAcc`, `pl_soldiers_alt_gen_ending_cAcc`, `pl_fish_fem_animate_acc`, `pl_products_ya_double_bang`, `pl_tables_inanimate_acc`, `pl_germans_disc_one_bang`, `sm_vasiliy_acc_and_nom_examine`, `sm_litiy_inanimate_acc_nom`, `compound_tin_soldier_stems_cAcc`, `compound_red_beast_stems_cAcc`, `compound_green_beast_stem_cAcc`, `compound_uncle_two_slots`, `compound_onegin_surname_bang`, `compound_beast_shared_noun_disambig`, `izuchit_cAcc_tables`, `remove_cAcc_cGen`, `take_cAcc_anim_grammar_tin`, `take_cAcc_pl_animate_fish`, `take_cAcc_pl_animate_germans`, `take_cAcc_inanimate_litiy`, `give_show_cDat_creature`, `insert_cGen_inside_container`, `insert_reverse_cGen_cAcc`, `search_cGen_inside`, `lookunder_cIns_under`, `touch_cAcc_litiy`, `listen_cDat_vasiliy`, `throwat_cDat_creature`, `ask_cGen_creature_topic`, `ask_cAcc_creat_topic`, `ask_reject_acc_after_u`, `askfor_cGen_creature`, `give_reverse_order_cDat`, `lock_unlock_cIns_held`, `lock_unlock_cIns_alt_order`, `enter_exit_cAcc_cGen`, `remove_reverse_cGen_cAcc`, `search_cAcc_in_container`, `take_cAcc_pl_soldiers_and_products`, `drop_cAcc_after_take`, `sf_arrow_cAcc_examine_take`, `sn_lake_cAcc_examine_take`, `insert_cAcc_in_safe_stone`, `sm_stone_casegen_cAcc_remove_cGen`, `sm_blueball_bang_adj66_cAcc`, `pl_weeks_disc_one_bang_cAcc`, `pl_houses_zero_gen_cAcc`, `pl_words_bang_cAcc`, `pl_khinkali_indecl_cAcc`, `fem_grammar_teddy_cAcc_examine_take`, `askfor_reject_dat_after_u`, `show_reverse_order_cDat`, `sm_youth_a_stem_cAcc`, `sm_snegir_soft_animate_cAcc`, `sm_bigknife_prch_cAcc_touch`, `sf_book_cAcc_examine_izuchit`, `sf_night_soft_cAcc`, `sf_casket_cAcc_reject_ins`, `sn_field_time_cAcc`, `pl_beasts_disambig_acc_gen`, `pl_circles_leaves_seas_stations_cAcc`, `compound_red_shared_stem_disambig_cAcc`, `sm_gavril_o_animate_cAcc_listen`, `take_youth_snegir_knife_cAcc`, `sm_redball_compound_cAcc`, `examine_reject_ins_instrument`, `sm_iney_y_cAcc_examine_touch`, `sm_batko_o_inanimate_cAcc`, `sm_gorodische_e_cAcc`, `sf_earth_ya_cAcc`, `sf_session_ya_cAcc`, `sn_occupation_ie_cAcc`, `pl_crews_i_cAcc`, `sn_redcloud_compound_cAcc`, `pl_redstones_compound_cAcc`, `sm_bigball_compound_cAcc`, `sf_bighat_cAcc`, `sf_bluehat_cAcc`, `sn_hotapple_prch_cAcc`, `sn_bluecloud_compound_cAcc`, `pl_bluestones_compound_cAcc`, `compound_blue_shared_stem_disambig_cAcc`, `compound_big_shared_stem_disambig_cAcc`, `compound_red_disambig_resolve_cAcc`, `sf_cat_cAcc_reject_genpl`, `take_reject_cat_animate`, `sm_snegir_nom_lexeme_cAcc`.
 
@@ -291,10 +292,10 @@
 | `WHICH__TX` (*на которой* / *внутри которой*) | да | test: `тест2`, `положить яблоко на кровать`, `осм`, `взять яблоко`, `взять бочку`, `инв широк`. |
 | Беглая гласная (`ICVowel`, *клинок* / *крючок*) | частично | infl + parse_decl: `камень` (`casegen`); `кошек` на вводе — нет (`sf_cat_cAcc_reject_genpl`). |
 | Формы игрока *себя* / *собой* / *себе* | частично | amb: `взять себя`. |
-| Вывод местоимений в косвенных падежах | частично | amb: `местоимения` (не проверяется разбор *ему*/*ними* как объектов в команде). |
-| Ввод местоимений в косвенных падежах (*ему*, *ей*, *ними*) | нет | |
-| Числительные на вводе (`один`, `два`, `две`) | нет | |
-| Окончания чисел и ходов на выводе (`1 ход`, `2 хода`, `5 ходов`) | нет | Косвенно: `счёт` (одна строка, без вариантов окончаний). |
+| Вывод местоимений в косвенных падежах | частично | amb, pron: `местоимения`. |
+| Ввод местоимений в косвенных падежах (*ему*, *ей*, *их*) | частично | pron: `дать шарик ему`, `показать шарик ему`, `дать зёрна ей`, `взять их`; `кинуть шарик ему`. Обратный порядок Give (`дать ему шарик`) — отказ парсера (см. ограничения). |
+| Числительные на вводе (`один`, `два`, `две` + сущ.) | нет | num: `взять два яблока` → «Этого предмета здесь нет.»; цифры в `мета! трасс N` работают. |
+| Окончания чисел и ходов на выводе (`1 ход`, `2 хода`, `5 ходов`) | да | num: `числпеч`, `числслов`; score: одна строка «за N ход». |
 | Все ветки `LanguageLM` `switch (n)` | нет | |
 
 `Take`: n=1 — test/scoring/parse_decl (`литий`, `оловянного`); n=3 — amb/decl/parse_decl (`рыб`, `немцев`); n=4–13 — `take_errors.test` (n=5 также в test; n=13 — кладовая и `SACK_OBJECT`); n=11 static — test и take_err (`якорь`).
@@ -307,8 +308,8 @@
 
 | Расширение | Статус | Примечания |
 |---|---|---|
-| `SmartCantGo.h` | нет | Есть в некоторых демо, но не в `tests/_Sources`. |
-| `HelpRoutines.h` | нет | |
+| `SmartCantGo.h` | да | cantgo: `север` из тупика → «Вы можете идти только на юг.». |
+| `HelpRoutines.h` | частично | help: `справкрат` → `BasicBrief()` (фрагмент справки на русском). |
 
 Английские игры на этой библиотеке (changelog 0.8.1) здесь не компилируются и не прогоняются.
 
@@ -318,12 +319,12 @@
 
 Приоритет — регрессии русской морфологии и парсера, затем мета и числительные.
 
-1. **Местоимения на вводе** (*ему*, *ей*, *ними* как дополнение) — сейчас только вывод в `местоимения`.
-2. **Числительные** — ввод (`один`/`две`/`пять` + сущ.) и вывод (`PScore`/`PTurns`, списки).
+1. **Местоимения** — обратный порядок Give с местоимением; *ними* как отдельный токен (не только *их*).
+2. **Числительные** — грамматика «число + сущ.» в игровых глаголах (если когда-либо понадобится).
 3. **Парсер падежей** — углубление: род. мн. + `casegen` (напр. *кошек*), больше негативов по глаголам, уточнение словом.
 4. **Take n=1–3** — если нужны отдельные золотые строки (сейчас размазано по `test`/`amb`).
 5. **Ask/AskFor** — дополнительные негативы и темы/NPC-ответы (базовый `у`+`cGen` / `cAcc_creat` уже в `parse_decl`); не включать `о`+тема+кого без `у` (вне области, см. § `parser_declension.test`).
-6. **Сессионные мета** — `ScriptOn`/`ScriptOff`, `CommandsOn`/`CommandsRead` (сложно); `Quit`/`Restart` — только если появится приёмлемый для regtest способ (сейчас закомментировано).
+6. **Сессионные мета** — полное воспроизведение `CommandsRead` в `regtest.py`; `Quit`/`Restart` — только если появится приёмлемый для regtest способ (сейчас закомментировано).
 7. **Усиление regtest** — для `inflection.test` перейти на проверку полных строк парадигм (не подстроки `В.п.: Солдат` внутри `Солдаты`).
-8. **Отладочная `мета!`** — по желанию: `Showobj`, `Scope`, …
-9. **Расширения `libext/`** — `SmartCantGo`, справка — по отдельному решению.
+8. **Отладочная `мета!`** — `Showverb`, `XPurloin`, `Goto`/`Gonear`, `Glklist`.
+9. **Расширения `libext/`** — полный `HelpRoutines` (не только `BasicBrief`).

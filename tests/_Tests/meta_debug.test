@@ -1,0 +1,45 @@
+** game: meta_debug.ulx
+** interpreter: dglulxe -u
+
+* trace_scope_showobj
+
+>мета! трасс выкл
+Trace off.
+
+>мета! обл
+1: ты
+2: камень
+
+>мета! объект камень
+"камень"
+
+* trace_level_and_actions
+
+>мета! трасс 2
+[Parser tracing set to level 2.]
+
+>мета! акт выкл
+[Action listing off.]
+
+* listings_and_predictable
+
+>мета! трасс вкл
+Trace on.
+
+>мета! трасс выкл
+Trace off.
+
+>мета! вызов выкл
+[Message listing off.]
+
+>мета! таймер выкл
+[Timers listing off.]
+
+>мета! измен выкл
+[Changes listing off.]
+
+>мета! неслуч
+[Random number generator now predictable.]
+
+>мета! иерарх
+компас

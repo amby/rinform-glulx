@@ -1,0 +1,27 @@
+! smart_cantgo.inf — libext SmartCantGo.h (русские сообщения).
+
+Constant Story "Тест SmartCantGo";
+Constant Headline "^Расширение SmartCantGo.^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = dead_end;
+    lookmode = 2;
+];
+
+Class Room has light;
+
+Room dead_end "Тупик"
+    with description "Комната с единственным выходом на юг.",
+    s_to south_room;
+
+Room south_room "Южная"
+    with description "Комната на юге.",
+    n_to dead_end;
+
+Include "SmartCantGo";
+
+!============================================================================
+Include "RussiaG";

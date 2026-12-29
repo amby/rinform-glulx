@@ -1,0 +1,27 @@
+! meta_debug.inf — отладочные подкоманды «мета!» (кроме «форм», см. inflection.test).
+
+Constant Story "Тест мета-отладки";
+Constant Headline "^Отладочные мета-команды библиотеки.^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = lab;
+    lookmode = 0;
+];
+
+Class Room has light;
+
+Room lab "Лаборатория"
+    with description "Минимальная комната.";
+
+Object stone "кам/е/н/ь" lab
+    with name 'камн' 'камень',
+    casegen [ beg end csID;
+        return ICVowel(csID, beg, end, 'е', 0);
+    ],
+    has male;
+
+!============================================================================
+Include "RussiaG";

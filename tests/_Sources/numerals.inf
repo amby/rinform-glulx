@@ -1,0 +1,54 @@
+! numerals.inf — LanguageNumbers / NEnd / PScore / PTurns.
+
+Constant Story "Тест числительных";
+Constant Headline "^Числа на вводе и окончания на выводе.^";
+
+Constant MAX_SCORE = 100;
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = lab;
+    lookmode = 2;
+];
+
+Class Room has light;
+
+Room lab "Лаборатория"
+    with description "Полигон для чисел.";
+
+Object apple "яблок/о" lab
+    with name 'яблок' 'яблоко',
+    has neuter;
+
+Object clock "наручные часы" lab
+    with name 'час' 'часы',
+    has switchable;
+
+[ NumeralsPrintSub;
+    score = 1;  print "1: ", (PScore) score, "^";
+    score = 2;  print "2: ", (PScore) score, "^";
+    score = 5;  print "5: ", (PScore) score, "^";
+    score = 21; print "21: ", (PScore) score, "^";
+    turns = 1;  print "ход 1: ", (PTurns) turns, "^";
+    turns = 2;  print "ход 2: ", (PTurns) turns, "^";
+    turns = 5;  print "ход 5: ", (PTurns) turns, "^";
+    turns = 21; print "ход 21: ", (PTurns) turns, "^";
+    rtrue;
+];
+
+[ NumeralsCountSub;
+    print "очко (3): 3 очк";
+    NEnd(3, 'о//', 'а//', 'ов');
+    print "^очко (5): 5 очк";
+    NEnd(5, 'о//', 'а//', 'ов');
+    print "^";
+    rtrue;
+];
+
+Verb meta 'числпеч' * -> NumeralsPrint;
+Verb meta 'числслов' * -> NumeralsCount;
+
+!============================================================================
+Include "RussiaG";

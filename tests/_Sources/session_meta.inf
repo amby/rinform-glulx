@@ -1,0 +1,25 @@
+! session_meta.inf — ScriptOn/Off, CommandsOn/Off/Read.
+
+Constant Story "Тест сессии";
+Constant Headline "^Транскрипт и запись команд.^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = room_a;
+    lookmode = 2;
+];
+
+Class Room has light;
+
+Room room_a "Зал A"
+    with description "Первая комната.",
+    e_to room_b;
+
+Room room_b "Зал B"
+    with description "Вторая комната.",
+    w_to room_a;
+
+!============================================================================
+Include "RussiaG";

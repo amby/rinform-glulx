@@ -1,6 +1,6 @@
 #!/bin/bash
 
-TESTS=(test walking basic_meta_verbs ambiguity declension inflection parser_declension scoring system take_errors)
+TESTS=(test walking basic_meta_verbs ambiguity declension inflection parser_declension scoring system take_errors pronouns_parser numerals session_meta meta_debug smart_cantgo help_routines)
 
 if [ $# -ge 1 ]; then
   pick=$1

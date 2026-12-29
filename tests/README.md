@@ -51,7 +51,7 @@ python3 ./regtest.py _Tests/inflection.test --vital
 
 ## Текущее покрытие кода тестами
 
-Подробная таблица: `COVERAGE.md`. Наборы в `test.sh` (десять): … `declension`, `inflection`, `parser_declension`, `scoring`, `system`, `take_errors`.
+Подробная таблица: `COVERAGE.md`. Наборы в `test.sh` (шестнадцать): `test`, `walking`, `basic_meta_verbs`, `ambiguity`, `declension`, `inflection`, `parser_declension`, `scoring`, `system`, `take_errors`, `pronouns_parser`, `numerals`, `session_meta`, `meta_debug`, `smart_cantgo`, `help_routines`.
 
 - [x] Навигация (`walking.test`)
 - [x] Игровые глаголы (`test.test`)
@@ -62,6 +62,9 @@ python3 ./regtest.py _Tests/inflection.test --vital
 - [x] Мн. ч. вин. и смешанные кейсы (`declension.test`)
 - [x] Сохранение/загрузка, версия (`system.test`)
 - [x] Счёт и извещения (`scoring.test`)
-- [ ] Числительные
+- [x] Числительные — вывод `PScore`/`PTurns`/`NEnd`, `LanguageNumbers` в `мета! трасс` (`numerals.test`); ввод «число + сущ.» в Take — не поддерживается (зафиксировано)
 - [x] `fem_grammar`, `casegen` в парсере (`parser_declension`: мишка, камень; род. мн. «кошек» — ограничение, см. COVERAGE)
-- [ ] Местоимения в косвенных падежах на вводе
+- [x] Местоимения на вводе (`pronouns_parser.test`: *ему*, *ей*, *их*; обратный порядок Give и regtest для `CommandsRead` — см. COVERAGE)
+- [x] Транскрипт и запись команд (`session_meta.test`)
+- [x] Отладочная `мета!` кроме `форм` (`meta_debug.test`)
+- [x] `libext`: `SmartCantGo`, `HelpRoutines` (`smart_cantgo.test`, `help_routines.test`)

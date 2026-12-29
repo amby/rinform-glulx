@@ -1,0 +1,29 @@
+! help_routines.inf — libext HelpRoutines.h (фрагмент справки).
+
+Constant Story "Тест HelpRoutines";
+Constant Headline "^Расширение HelpRoutines.^";
+
+Include "Parser";
+Include "VerbLib";
+
+Include "HelpRoutines";
+
+[ Initialise;
+    location = help_room;
+    lookmode = 2;
+];
+
+Class Room has light;
+
+Room help_room "Комната"
+    with description "Пустая комната для справки.";
+
+[ HelpBriefSub;
+    BasicBrief();
+    rtrue;
+];
+
+Verb meta 'справкрат' * -> HelpBrief;
+
+!============================================================================
+Include "RussiaG";

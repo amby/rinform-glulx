@@ -1,0 +1,41 @@
+! pronouns_parser.inf — разбор местоимений *ему* / *ей* / *ими* / *них* как дополнений.
+
+Constant Story "Тест местоимений";
+Constant Headline "^Парсер: косвенные местоимения в командах.^";
+
+Include "Parser";
+Include "VerbLib";
+
+[ Initialise;
+    location = hall;
+    lookmode = 2;
+    move ball to player;
+    move beans to player;
+];
+
+Class Room has light;
+
+Room hall "Зал"
+    with description "Нейтральный зал.";
+
+Object peasant "крестьян/ин" hall
+    with description "Молчаливый крестьянин.",
+    name 'крестьян' 'крестьянин',
+    has male animate;
+
+Object cat "полосат/ая кошк/а" hall
+    with description "Домашняя кошка.",
+    name 'кошк' 'коша',
+    has female animate;
+
+Object ball "шарик" 
+    with name 'шарик',
+    has male;
+
+Object beans "кофе" 
+    with description "Пачка зёрен.",
+    name 'коф' 'зерн' 'зёрн',
+    has pluralname;
+
+!============================================================================
+Include "RussiaG";

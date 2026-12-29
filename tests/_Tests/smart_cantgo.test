@@ -1,0 +1,10 @@
+** game: smart_cantgo.ulx
+** interpreter: dglulxe -u
+
+* cant_go_message
+
+>север
+Вы можете идти только на юг.
+
+>юг
+Южная

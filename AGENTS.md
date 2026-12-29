@@ -53,8 +53,18 @@ Tests use Andrew Plotkin's `regtest.py` framework. Located in `tests/`.
 | `_Sources/inflection.inf` | `_Tests/inflection.test` | RusMCE paradigms via `мета! форм` (~53 `*` blocks): each `SM_Req`/`SF_Req`/`SN_Req`/`PL_Req` nreq row (incl. adj. 64–66), `!` slots (`синий шар`, `недели`, `Онегин/!`), animate vs `anim_grammar` (`красзвер`, `оловсолд`), `prch` branches; regen: `tests/regenerate_inflection_test.py` |
 | `_Sources/take_errors.inf` | `_Tests/take_errors.test` | Take failure messages (LanguageLM ##Take n=4–13): lab room for n=4–12; separate sack room for n=13 (SACK_OBJECT) |
 | `_Sources/parser_declension.inf` | `_Tests/parser_declension.test` | Parser `LanguageRefers` via game verbs: `осмотреть`/`изучить`/`дотронуться` (cAcc), `вынуть` (cAcc+cGen), `взять`/`бросить` (cAcc), `дать`/`показать`/`бросить в` (cDat), `спросить у`/`просить у` (cGen), `запереть`/`отпереть` (cIns+key), `войти`/`выйти` (cAcc+cGen), `внутри`/`в` сейфа (cGen/cAcc), `под` (cIns), `прислушаться к` (cDat); mirrors key `inflection.inf` objects and compound/`!!`/`anim_grammar` cases. |
+| `_Sources/scoring.inf` | `_Tests/scoring.test` | Score, FullScore, NotifyOn/Off, turn/score strings |
+| `_Sources/system.inf` | `_Tests/system.test` | Version, Save, Restore |
+| `_Sources/pronouns_parser.inf` | `_Tests/pronouns_parser.test` | Parser input: *ему*/*ей*/*их* with Give/Show/ThrowAt/Take |
+| `_Sources/numerals.inf` | `_Tests/numerals.test` | `PScore`/`PTurns`/`NEnd`, `LanguageNumbers` via `мета! трасс N`, negative numeral+noun Take |
+| `_Sources/session_meta.inf` | `_Tests/session_meta.test` | ScriptOn/Off, CommandsOn/Off, partial CommandsRead |
+| `_Sources/meta_debug.inf` | `_Tests/meta_debug.test` | DEBUG `мета!` except `форм` (see `inflection.test`) |
+| `_Sources/smart_cantgo.inf` | `_Tests/smart_cantgo.test` | `libext/SmartCantGo.h` |
+| `_Sources/help_routines.inf` | `_Tests/help_routines.test` | `libext/HelpRoutines.h` (`BasicBrief`) |
 
 ### Running tests
+
+Prefer `cd tests && ./test.sh` (sixteen suites). Individual example:
 
 ```sh
 cd tests
