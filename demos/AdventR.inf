@@ -1261,8 +1261,8 @@ Object At_West_End_Of_Twopit_Room "У двух колодцев (западны�
             "Отверстие слишком высоко, чтобы можно было залезть туда.";
        ];
 
-Object PlantStickingUp "чудо-растен/ие"
-  with name 'чуд' 'растен' 'стебел' 'стебл' 'боб' 'ствол',
+Object PlantStickingUp "чудо-растени/е"
+  with name 'чуд' 'растени' 'стебел' 'стебл' 'боб' 'ствол',
        found_in  At_West_End_Of_Twopit_Room  At_East_End_Of_Twopit_Room,
        describe
        [;  if (Plant.height == TALL_P)
@@ -1275,8 +1275,8 @@ Object PlantStickingUp "чудо-растен/ие"
        ],
   has  absent static neuter;
 
-Object HoleAbovePit_1 "отверст/ие над колодцем"
-  with name 'отверст' 'дыр',
+Object HoleAbovePit_1 "отверсти/е над колодцем"
+  with name 'отверсти' 'дыр',
   description "Над колодцем в стене есть большое отверстие.",
   found_in In_West_Pit At_West_End_Of_Twopit_Room
   has  scenery neuter;
@@ -1295,9 +1295,9 @@ Object In_West_Pit "В западном колодце"
        u_to At_West_End_Of_Twopit_Room
   has  nodwarf;
 
-Object -> Plant "чудо-растен/ие"
+Object -> Plant "чудо-растени/е"
   with height TINY_P,
-       name 'чуд' 'растен' 'стебел' 'стебл' 'боб' 'ствол',
+       name 'чуд' 'растени' 'стебел' 'стебл' 'боб' 'ствол',
        describe
        [; switch(self.height)
           {   TINY_P:
@@ -1396,8 +1396,8 @@ Object -> Oil "луж/а масла"
        ],
   has  scenery female;
 
-Object "отверст/ие над колодцем"
-  with name 'дыр' 'отверст',
+Object "отверсти/е над колодцем"
+  with name 'дыр' 'отверсти',
        description "Отверстие в стене прямо у Вас над головой.",
        found_in In_East_Pit At_East_End_Of_Twopit_Room
   has  scenery neuter;
@@ -1666,8 +1666,8 @@ Object In_Narrow_Corridor "В узком коридоре"
        before
        [; Jump: deadflag=1; "Вы упали, и сломали себе шею!"; ];
 
-Object -> "лист/ья"
-  with name 'лист' 'листв' 'растен' 'ствол' 'стебел',
+Object -> "листь/я!"
+  with name 'лист' 'листв' 'листь' 'растени' 'ствол' 'стебел',
   description
 	"Листья принадлежат гигантскому растению,
 	 по стволу которого Вы забрались сюда.",
@@ -2031,8 +2031,8 @@ Object In_Anteroom "В передней"
        w_to In_Bedquilt,
        e_to At_Witts_End;
 
-Object -> "предупрежден/ие"
-  with name 'знак' 'надпис' 'предупрежден',
+Object -> "предупреждени/е"
+  with name 'знак' 'надпис' 'предупреждени',
   initial "Над Вашей головой висит знак с надписью:
 	   ~За этой комнатой пещера еще не достроена. Идти дальше не советуем!
 	   [Строительная компания]~",
@@ -2375,9 +2375,9 @@ Object In_Limestone_Passage "Известняковый проход"
        d_to In_Front_Of_Barren_Room
   has  nodwarf;
 
-Object -> "известняков/ые образован/ия"
+Object -> "известняков/ые образовани/я!!"
   with name 'известняк' 'известников' 'странн'
-            'причудлив' 'образован' 'формац' 'фигур',
+            'причудлив' 'образовани' 'формац' 'фигур',
        description "Каждый раз какая-нибудь новая особо причудливая фигура
        	привлекает Ваш взгляд.",
   has  scenery multitude pluralname;
