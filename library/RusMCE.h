@@ -122,7 +122,7 @@ Constant ADJ_TOP = 64;
   switch (nreq) {
 
   ! II склонение, на согласный:
-  ! (дом, снег, баран, кнут, мир, парад):
+  ! (дом, снег, баран, кнут, мир, парад, Онегин, Пушкин):
   ! -, -а, -у, -, -ом, -е
   0, 1:  switch (csID) {
   csNom:  return 0;
@@ -696,8 +696,8 @@ return -1;
 
 ! Специфичная версия для 'LanguageRefers'
 
-[ EndingLookup addr len csID prch animate gender
-  v u ocFN i;
+[ EndingLookup addr len csID prch
+  v u ocFN i gender;
 
   if (csID == 0) rtrue;     !! (любой падеж допустим)
 
@@ -708,23 +708,41 @@ return -1;
   else v = 0;
 
   ocFN = SM_Req;
+  gender = ocSM;
 
   for (::) {
     for (i = 0: : ++ i) {
-      u = indirect (ocFN, csID, i, prch, animate, gender);
+      u = indirect (ocFN, csID, i, prch, false, gender);
 
       if (u == -1) {
         if (i >= ADJ_TOP) break;  ! (больше нет вариантов)
         else i = ADJ_TOP - 1;   ! (прилагательные)
       }
-      else if (u == v) rtrue;
+      else if (u == v) {
+        rtrue;
+      }
+      else {
+        u = indirect (ocFN, csID, i, prch, true, gender);
+        if (u == v) rtrue;
+      }
     }
 
     switch (ocFN) {
-      SM_Req: ocFN = SF_Req;
-      SF_Req: ocFN = SN_Req;
-      SN_Req: ocFN = PL_Req;
-      PL_Req: rfalse;     ! (больше нет вариантов)
+      SM_Req:
+        ocFN = SF_Req;
+        gender = ocSF;
+      SF_Req:
+        ocFN = SN_Req;
+        gender = ocSN;
+      SN_Req:
+        ocFN = PL_Req;
+        gender = ocSM;
+      PL_Req:
+        switch (gender) {
+          ocSM: gender = ocSF;
+          ocSF: gender = ocSN;
+          ocSN: return false; ! (больше нет вариантов)
+        }
     }
   }
 ];
@@ -862,7 +880,7 @@ Global csLRU = 0;
 ! может ли слово #wnum в данном контексте обращаться к объекту obj?
 
 [ LanguageRefers obj wnum
-  adr len end w csID animate gender;
+  adr len end w csID;
 
   adr = WordAddress(wnum); len = WordLength(wnum);
 
@@ -875,12 +893,9 @@ Global csLRU = 0;
 
   csID = csLR;
 
-  gender = objGender(obj);
-  animate = obj has animate || obj has anim_grammar;
-
   for (end = len: end ~= 0: -- end) {
     w = DL (adr, end);
-    if (w ~= 0 && WordInProperty (w, obj, name) && EndingLookup (adr + end * 4, len - end, csID, adr-->(end-1), animate, gender))
+    if (w ~= 0 && WordInProperty (w, obj, name) && EndingLookup (adr + end * 4, len - end, csID, adr-->(end-1)))
       rtrue;
   }
 

@@ -88,14 +88,18 @@ The case declension engine lives in `library/RusMCE.h`.
 - **Declension tables**: `SM_Req` (singular masculine), `SF_Req` (singular feminine), `SN_Req` (singular neuter), `PL_Req` (plural) — each maps (case, declension class) → ending
 - **Object category**: `objID()` determines gender/number from `male`/`female`/`neuter`/`pluralname`/`fem_grammar` attributes
 - **Name format**: Object short names use `/` delimiters to mark inflectable segments, e.g. `"оловянн/ый солдатик/"` — the parts between `/` pairs are replaced with case endings
-- **Masculine `-ий` collision**: SM noun class 3 (Евгений: `-ия`, `-ию`, …) and adjective class **66** (синий: `-его`, `-ему`, …) share the same nominative slot `ий`. `CCaseEnd` picks the first table match (class 3). Adjectives must mark the slot with `!` to skip to the next match (e.g. `син/ий! шар/`). Names like `Евген/ий Онегин/` must stay on class 3 — inferring “adjective because more text follows” is wrong.
+- **Nouns vs adjectives on `-ий` — resolved by spelling, not by a flag.** SM row 3 (Евгений, Василий, литий) has nominative slot `й`, so such nouns are written with the split before the `й`: `"евгени/й"`, `"лити/й"` → `евгения, евгению, евгением, евгении`. Adjectives use class **66** (nominative slot `ий`) and are written `"син/ий мяч/"` with **no** flag → `синего мяча, синему мячу, синим мячом`. Adding a flag here is an error: `син/ий!` skips class 66 and prints `Син?` in all six cases.
+- **Discriminator `!`** — a `!` at the end of a `/…/` slot makes `CCaseEnd` skip that many further table rows whose **nominative** ending matches the slot (counted into `disc` by `CCaseF`). It is meaningful only where several rows of one table share a nominative ending, and it selects *which* row the name belongs to. Two legitimate uses (both measured):
+  - SM rows `0, 1` share a zero nominative and differ only in the instrumental (`-ом` / `-ым`): `"Онегин/!"` declines like Пушкин → Т.п. `Онегиным`, while plain `"Онегин/"` gives the wrong `Онегином`.
+  - `PL_Req` rows 8/9/10 share nominative `я//` (and the `ы//` / `а//` groups likewise). There the flag picks the genitive plural, so **choose it by the genitive plural, not by part of speech**: Г.мн. on `-ей` → no flag; on `-ев` → `!`; zero ending or `-ий` → `!!`. Examples: `листь/я!` → `листьев`, `немц/ы!` → `немцев`, `солдат/ы!!` → `солдат`, `рыб/ы!!` → `рыб`, `слов/а!` → `слов`, `образовани/я!!` → `образований`.
+  A flag where nothing competes is **not** harmless: the name silently moves onto the next row and prints a plausible but non-existent ending with no `?` at all (`дом/!` → Т.п. `домым`, `меш/ок!` → `мешым`), so such spellings are invisible to a `?` sweep.
 
 ### Two code paths for declension
 
 1. **`CCase(obj, csID, ucase)`** (~line 740) — used when **printing** object names in a given case. Called via print rules like `(cAcc)`, `(cGen)`, etc. defined in `Russian.h`.
 2. **`LanguageRefers(obj, wnum)`** (~line 700) — used by the **parser** to match player input against objects. Checks if a typed word matches an object in the current grammatical case.
 
-Both paths have an Acc→Gen redirect for animate masculine nouns (and plural animate): e.g. **Евгений** / **Василий** (SM class 3 on `-ий`) need `has animate` so accusative prints **Евгения**, not **Евгений**; inanimate `-ий` nouns (e.g. **литий**) keep accusative = nominative (`-ий`).
+Both paths have an Acc→Gen redirect for animate masculine nouns (and plural animate): e.g. **Евгений** / **Василий** (SM class 3, written `евгени/й`) need `has animate` so accusative prints **Евгения**, not **Евгений**; inanimate `-ий` nouns (e.g. **литий**) keep accusative = nominative (`-ий`).
 
 ### Custom attributes for declension
 
