@@ -2910,12 +2910,12 @@ Constant UNLIT_BIT  =  32;
         
         if (match_classes-->marker > 0) {
             switch (csLRU) {
-                1: print "@<<", (cNom) k, "@>>";
-                2: print "@<<", (cGen) k, "@>>";
-                3: print "@<<", (cDat) k, "@>>";
-                4: print "@<<", (cAcc) k, "@>>";
-                5: print "@<<", (cIns) k, "@>>";
-                6: print "@<<", (cPre) k, "@>>";
+                csNom: print "@<<", (cNom) k, "@>>";
+                csGen: print "@<<", (cGen) k, "@>>";
+                csDat: print "@<<", (cDat) k, "@>>";
+                csAcc: print "@<<", (cAcc) k, "@>>";
+                csIns: print "@<<", (cIns) k, "@>>";
+                csPre: print "@<<", (cPre) k, "@>>";
                 default: print (the) k;
             }
         } else {

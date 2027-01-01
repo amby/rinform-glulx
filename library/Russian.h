@@ -528,7 +528,7 @@ Constant COMMA__TX      = ", ";
   style bold; ocLabel (objID (noun)); style roman;
   print "):^^";
 
-  for (csID = csNom: csID <= csPre: ++ csID) {
+  for (csID = csNom: csID <= csPre: csID = csID * 2) {
     style bold; csLabel (csID); style roman;
     print ": ";
     CCase (noun, csID, true);

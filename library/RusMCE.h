@@ -67,14 +67,14 @@ Property casegen;     ! (необязательный собственный г�
 Constant LanguageCases = 6;
 
 ! Идентификаторы падежей
-Constant csOff =  0;  ! Нет (отключить генератор падежей)
+Constant csOff =  0;   ! Нет (отключить генератор падежей)
 
-Constant csNom =  1;  ! Именительный падеж  (= номинатив)
-Constant csGen =  2;  ! Родительный падеж (= генитив)
-Constant csDat =  3;  ! Дательный падеж (= датив)
-Constant csAcc =  4;  ! Винительный падеж (= аккузатив)
-Constant csIns =  5;  ! Творительный падеж  (= инструментал)
-Constant csPre =  6;  ! Предложный падеж  (= препозитив)
+Constant csNom =  1;   ! Именительный падеж  (= номинатив)
+Constant csGen =  2;   ! Родительный падеж (= генитив)
+Constant csDat =  4;   ! Дательный падеж (= датив)
+Constant csAcc =  8;   ! Винительный падеж (= аккузатив)
+Constant csIns =  16;  ! Творительный падеж  (= инструментал)
+Constant csPre =  32;  ! Предложный падеж  (= препозитив)
 
 ! Падеж по умолчанию для вывода ShortName
 Global csDflt = csNom;
@@ -1129,10 +1129,14 @@ Array Scratch --> ScrLen;
 ! Обработчик беглых гласных
 ! (возвращает true если обработана)
 !
-[ ICVowel csID beg end ch0 ch1;
+[ ICVowel csID beg end ch0 ch1 ch0CSID;
+
+  if (ch0CSID == 0) {
+    ch0CSID = csNom | csAcc;
+  }
 
   if ((beg == end && ch0 == 0) || (beg + 4 == end && beg-->0 == ch0)) {
-    if (csID == csNom || csID == csAcc) { 
+    if (csID & ch0CSID) {
       if (ch0) print (char) ch0;
     }
     else { 

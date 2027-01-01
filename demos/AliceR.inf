@@ -363,7 +363,7 @@ Class   Kitten
         state CHAIR_STATE,
 
 	casegen [ beg end csID;
-	return ICVowel (csID, beg, end, 'о', 0);
+	return ICVowel (csID, beg, end, 'о', 0, csNom);
 	],
 
         describe [ i;
