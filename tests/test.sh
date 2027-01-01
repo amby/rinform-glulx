@@ -19,9 +19,18 @@ if [ $# -ge 1 ]; then
   TESTS=("${pick}")
 fi
 
+# A failed compile leaves the previous ${name}.ulx in place, so regtest would
+# happily test a stale binary and report success. Fail before running anything.
+: > test.out
+set -o pipefail
 for name in "${TESTS[@]}"; do
-  inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D "_Sources/${name}.inf"
+  echo "=== compile ${name} ===" | tee -a test.out
+  if ! inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D "_Sources/${name}.inf" 2>&1 | tee -a test.out; then
+    echo "Compile failed for ${name} (see test.out)." >&2
+    exit 1
+  fi
 done
+set +o pipefail
 
 REGTEST_FAIL=0
 regtest() {
@@ -33,7 +42,6 @@ regtest() {
   fi
 }
 
-: > test.out
 for name in "${TESTS[@]}"; do
   regtest "_Tests/${name}.test"
 done
