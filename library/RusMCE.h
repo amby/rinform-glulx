@@ -254,17 +254,39 @@ Constant ADJ_TOP = 64;
   }
 
   ! Прилагательные, на -ий:
-  ! (синий, сладкий, средний, хороший, сущий, свежий, горячий, тихий):
+  ! (синий, сладкий, средний, хороший, сущий, свежий, горячий, тихий, горький, долгий):
   ! -ий, -его, -ему, -ий, -им, -ем
   66:   switch (csID) {
   csNom:  return 'ий';
-  csGen:  return 'его';
-  csDat:  return 'ему';
-  csAcc:  if (animate) return 'его'; else return 'ий';
+  csGen:
+    switch (prch) {
+      'г', 'к', 'х':
+        return 'ого';
+      default:
+        return 'его';
+    }
+  csDat:
+    switch (prch) {
+      'г', 'к', 'х':
+        return 'ому';
+      default:
+        return 'ему';
+    }
+  csAcc:
+    if (animate) {
+      switch (prch) {
+        'г', 'к', 'х':
+          return 'ого';
+        default:
+          return 'его';
+      }
+    } else {
+      return 'ий';
+    }
   csIns:  return 'им';
   csPre:  
     switch (prch) {
-      'н', 'х', 'ж', 'ш', 'ч', 'щ':
+      'н', 'ж', 'ш', 'ч', 'щ':
         return 'ем';
       default:
         return 'ом';
