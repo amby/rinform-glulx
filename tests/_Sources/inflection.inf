@@ -108,5 +108,12 @@ Object Chest "сундук/" lab with name 'сундук', has male;
 ! Ж.р. на -ка: «к» в основе, слот /а/
 Object Casket "шкатулк/а" lab with name 'шкатул' 'шкатулка', has female;
 
+! PL -и после г/к/х: род. мн. нулевой требует «!» (сапоги -> сапог).
+! Без «!» та же основа дала бы -ов (контроль уже есть выше: круг/и -> кругов).
+Object Boots "сапог/и!" lab with name 'сапог' 'сапоги', has male pluralname;
+! То же нулевое у одушевлённого: вин. мн. = род. мн. (PL_Req, animate).
+Object Vagabonds "бродяг/и!" lab with name 'бродяг' 'бродяги',
+    has pluralname animate;
+
 !============================================================================
 Include "RussiaG";
