@@ -34,7 +34,7 @@
 ```sh
 cd tests
 inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D _Sources/template.inf
-python3 ./regtest.py _Tests/template.test --vital
+python3 ./regtest.py _Tests/template.test --vital --checkclass=errcheck.py
 ```
 
 После копирования (например, `version.inf` / `version.test`) добавьте в `test.sh` строку компиляции и строку `regtest.py` с теми же флагами, что у остальных наборов.
@@ -44,10 +44,8 @@ python3 ./regtest.py _Tests/template.test --vital
 ```sh
 cd tests
 inform +../library,../libext +language_name=Russian -DG -Cu '$DICT_CHAR_SIZE=4' -Cu '$DICT_WORD_SIZE=12' -D _Sources/inflection.inf
-python3 ./regtest.py _Tests/inflection.test --vital
+python3 ./regtest.py _Tests/inflection.test --vital --checkclass=errcheck.py
 ```
-
-Скрипт `regenerate_inflection_test.py` в репозитории может отсутствовать; при необходимости обновляйте `_Tests/inflection.test` вручную или добавьте регенератор по образцу из истории коммитов.
 
 ## Текущее покрытие кода тестами
 

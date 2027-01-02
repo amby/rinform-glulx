@@ -10,3 +10,7 @@ tests/system_save.glk
 tests/*.glksave
 tests/*session_commands.cmd
 tests/*session_transcript.txt
+# test.sh runs regtest.py with PYTHONDONTWRITEBYTECODE=1, but ad-hoc invocations
+# (CI, manual debugging) do not, and loading tests/errcheck.py via --checkclass
+# caches it as tests/__pycache__/errcheck.cpython-*.pyc.
+__pycache__/

@@ -70,17 +70,25 @@ Prefer `cd tests && ./test.sh` (sixteen suites). Individual example:
 
 ```sh
 cd tests
-python3 ./regtest.py _Tests/test.test --vital
-python3 ./regtest.py _Tests/walking.test --vital
-python3 ./regtest.py _Tests/basic_meta_verbs.test --vital
-python3 ./regtest.py _Tests/ambiguity.test --vital
+# PYTHONDONTWRITEBYTECODE stops Python caching errcheck.py as a __pycache__
+# entry next to regtest.py; --checkclass=errcheck.py is the runtime-error gate
+# described under "Known test issues" — without it a broken engine can still
+# pass.
+export PYTHONDONTWRITEBYTECODE=1
+python3 ./regtest.py _Tests/test.test --vital --checkclass=errcheck.py
+python3 ./regtest.py _Tests/walking.test --vital --checkclass=errcheck.py
+python3 ./regtest.py _Tests/basic_meta_verbs.test --vital --checkclass=errcheck.py
+python3 ./regtest.py _Tests/ambiguity.test --vital --checkclass=errcheck.py
 ```
 
 ### Known test issues
 
 - Quit/restart/version commands are not tested (TODO in test files).
-- `meta_verbs` quit/restart remain TODO; `мета! тп в <number>` and `мета! тп к <noun>` are broken in the debug meta verbs and are not covered.
-- `regtest.py` does **not** look for `[** Programming error … **]` or `[** Library error … **]` in the transcript: an engine-level runtime error can pass as golden output. When a probe produces one, do not treat a green run as evidence. A gate is cheap to add via regtest's own `--checkclass=FILE` hook (a ~10-line `Check` subclass plus one line in `test.sh`), not by patching `regtest.py`.
+- `meta_verbs` quit/restart remain TODO. `мета! тп в <number>` is broken (`GotoSub` wants an object, the grammar line `'тп' 'в' number` supplies a number) and is pinned as a known defect in `meta_debug.test` — see the `**` rule below. `мета! тп к <noun>` can teleport into `(VerbDepot)` and is still not covered.
+- **Engine runtime errors fail the suite.** `tests/errcheck.py` is loaded by `test.sh` via regtest's own `--checkclass=FILE` hook (`regtest.py` itself stays unpatched) and fails any command whose transcript window contains `[** … **]`, `Programming error`, `Library error` or `Fatal error`. Run single suites the same way or you lose this protection: `python3 ./regtest.py _Tests/<name>.test --vital --checkclass=errcheck.py` (add `PYTHONDONTWRITEBYTECODE=1` to avoid a `__pycache__` next to `regtest.py`).
+- **`regtest.py` has no `if __name__ == '__main__':` guard** — option parsing, test parsing and the run loop execute at module level. `import regtest` (or any `from regtest import …`) therefore **runs the whole suite as a side effect**, doubling runtime and printing every `* test` name twice. `errcheck.py` works around this by pulling `Check`/`LiteralCheck`/`RegExpCheck` from `sys.modules['__main__']` instead of importing. If you write another `--checkclass` module, do the same.
+- A check line whose first character is not `/` is **not** a regex: regtest strips only the *leading* `/`, so `+/^foo$` (a stray `+`, e.g. from pasting a diff) and `/^foo$/` (trailing `/` kept in the pattern) both silently degrade into literal checks that can never match. Confirm the class name in the failure — `<RegExpCheck:…>` vs `<LiteralCheck:…>` tells you which one claimed the line.
+- A golden may deliberately transcribe an engine error, but **only if the expected line itself contains `**`** — that is the gate's pin marker, it exempts that whole command, and the marking line must be the command's first check. `meta_debug.test` uses this for `мета! тп в 2`; when that defect is fixed, that golden must be rewritten to the real teleport output. Do not add `**` to silence the gate on an error you have not pinned down.
 
 ### Writing goldens by hand
 

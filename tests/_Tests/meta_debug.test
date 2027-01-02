@@ -43,3 +43,18 @@ Trace off.
 
 >мета! иерарх
 компас
+
+* teleport_number_known_defect
+
+# C5: the grammar line 'тп' 'в' number passes a NUMBER to GotoSub, which wants
+# an object, so GotoSub reads a bogus parent and the engine emits a Programming
+# error into the transcript. Pinned on purpose: this golden fails (and must then
+# be rewritten to the real teleport output) the moment C5 is fixed. The literal
+# contains '**', which is the marker tests/errcheck.py requires for a golden that
+# transcribes an engine error on purpose; without it the D6 gate rejects the
+# line. NOTE: comment lines in a .test file must start with '#'; a line starting
+# with '!' is not a comment, it is an inverse check.
+
+>мета! тп в 2
+[** Programming error: tried to find the "parent" of <illegal object number 2> **]
+[Not a safe place.]

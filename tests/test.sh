@@ -37,7 +37,11 @@ regtest() {
   testfile=$1
   echo "" >> test.out
   echo "=== ${testfile} ===" | tee -a test.out
-  if ! python3 ./regtest.py "${testfile}" --vital >> test.out 2> >(tee -a test.out >&2); then
+  # --checkclass=errcheck.py additionally fails a suite when the interpreter
+  # prints a runtime error into the transcript (see LOCAL PATCH note in
+  # tests/errcheck.py). PYTHONDONTWRITEBYTECODE stops Python from caching that
+  # module as tests/__pycache__/errcheck.cpython-*.pyc on every run.
+  if ! PYTHONDONTWRITEBYTECODE=1 python3 ./regtest.py "${testfile}" --vital --checkclass=errcheck.py >> test.out 2> >(tee -a test.out >&2); then
     REGTEST_FAIL=1
   fi
 }
